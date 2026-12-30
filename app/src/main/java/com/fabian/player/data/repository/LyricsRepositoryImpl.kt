@@ -1617,7 +1617,12 @@ class LyricsRepositoryImpl @Inject constructor(
                 val fileName = context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
                     if (cursor.moveToFirst()) {
                         val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                        if (nameIndex >= 0) cursor.getString(nameIndex) else "temp_audio"
+                        val rawName = if (nameIndex >= 0) cursor.getString(nameIndex) else null
+                        rawName
+                            ?.substringAfterLast('/')
+                            ?.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                            ?.takeIf { it.isNotBlank() }
+                            ?: "temp_audio"
                     } else "temp_audio"
                 } ?: "temp_audio"
 

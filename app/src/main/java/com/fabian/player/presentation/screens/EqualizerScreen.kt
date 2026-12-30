@@ -237,12 +237,18 @@ fun EqualizerScreen(
     
     val topBarHeight = remember { Animatable(maxTopBarHeightPx) }
     var collapseFraction by remember { mutableFloatStateOf(0f) }
-    
-    LaunchedEffect(topBarHeight.value) {
-        collapseFraction = 1f - ((topBarHeight.value - minTopBarHeightPx) / (maxTopBarHeightPx - minTopBarHeightPx)).coerceIn(0f, 1f)
+
+    LaunchedEffect(minTopBarHeightPx, maxTopBarHeightPx) {
+        val clamped = topBarHeight.value.coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
+        if (clamped != topBarHeight.value) topBarHeight.snapTo(clamped)
     }
-    
-    val nestedScrollConnection = remember {
+
+    LaunchedEffect(topBarHeight.value, minTopBarHeightPx, maxTopBarHeightPx) {
+        val range = (maxTopBarHeightPx - minTopBarHeightPx).coerceAtLeast(1f)
+        collapseFraction = 1f - ((topBarHeight.value - minTopBarHeightPx) / range).coerceIn(0f, 1f)
+    }
+
+    val nestedScrollConnection = remember(minTopBarHeightPx, maxTopBarHeightPx) {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 val delta = available.y

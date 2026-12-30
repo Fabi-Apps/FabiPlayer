@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -887,7 +887,7 @@ fun QueueBottomSheet(
                                                             )
                                                         }
                                                     )
-                                                    .size(40.dp)
+                                                    .size(48.dp)
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Rounded.DragIndicator,
@@ -1363,8 +1363,7 @@ internal fun QueueHeader(
             )
             if (onClose != null) {
                 IconButton(
-                    onClick = onClose,
-                    modifier = Modifier.size(36.dp)
+                    onClick = onClose
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,

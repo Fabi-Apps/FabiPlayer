@@ -113,7 +113,11 @@ fun LyricsSettingsScreen(
     var fontSizeDraft by remember(uiState.lyricsFontSizeSp) { mutableFloatStateOf(uiState.lyricsFontSizeSp) }
     var blurStrengthDraft by remember(uiState.animatedLyricsBlurEnabled, uiState.animatedLyricsBlurStrength) {
         mutableFloatStateOf(
-            if (uiState.animatedLyricsBlurEnabled) uiState.animatedLyricsBlurStrength else 0f
+            if (uiState.animatedLyricsBlurEnabled) {
+                uiState.animatedLyricsBlurStrength.coerceIn(MIN_LYRICS_BLUR_STRENGTH, MAX_LYRICS_BLUR_STRENGTH)
+            } else {
+                0f
+            }
         )
     }
     var showClearLyricsDialog by remember { mutableStateOf(false) }

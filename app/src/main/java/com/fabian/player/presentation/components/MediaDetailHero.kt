@@ -1,5 +1,6 @@
 package com.fabian.player.presentation.components
 
+import com.fabian.player.presentation.utils.rememberWindowWidthDp
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -233,7 +234,7 @@ fun rememberDetailHeroDock(
     val dock = remember { DetailHeroDock { heroTopPx() } }
     val density = LocalDensity.current
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val screenWidth = LocalConfiguration.current.screenWidthDp.dp
+    val screenWidth = rememberWindowWidthDp()
     val subtitleLineHeight = MaterialTheme.typography.labelLarge.lineHeight
     val heroFontSize = titleStyle.fontSize
     with(density) {

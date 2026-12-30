@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -71,8 +71,8 @@ import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 @Composable
 fun BetaInfoBottomSheet(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val issuesUrl = "https://github.com/fabianfamr/FabiPlayer/issues"
-    val reportUrl = "https://github.com/fabianfamr/FabiPlayer/issues/new/choose"
+    val issuesUrl = "https://github.com/Fabi-Apps/FabiPlayer/issues"
+    val reportUrl = "https://github.com/Fabi-Apps/FabiPlayer/issues/new/choose"
 
     val fabCornerRadius = 18.dp
 

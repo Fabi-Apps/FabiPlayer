@@ -459,7 +459,7 @@ class AppUpdateManager @Inject constructor(
 
     private companion object {
         const val UPDATES_DIR = "updates"
-        const val PROJECT_URL = "https://github.com/fabianfamr/FabiPlayer"
+        const val PROJECT_URL = "https://github.com/Fabi-Apps/FabiPlayer"
         const val DOWNLOAD_MAX_ATTEMPTS = 2
         const val DOWNLOAD_RETRY_DELAY_MS = 1_000L
     }

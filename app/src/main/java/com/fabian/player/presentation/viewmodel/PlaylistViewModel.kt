@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.viewmodel
+package com.fabian.player.presentation.viewmodel
 
 import android.net.Uri
 import android.content.Intent
@@ -519,7 +519,13 @@ class PlaylistViewModel @Inject constructor(
                 if (newPath != null) {
                     currentPlaylist.coverImageUri?.let { oldPath ->
                         if (oldPath.contains("playlist_cover_")) {
-                            try { File(oldPath).delete() } catch (e: Exception) {}
+                            val filePath = if (oldPath.startsWith("file://")) {
+                                Uri.parse(oldPath).path ?: oldPath
+                            } else {
+                                oldPath
+                            }
+                            runCatching { File(filePath).delete() }
+                                .onFailure { Timber.tag("PlaylistViewModel").w(it, "Failed to delete previous playlist cover") }
                         }
                     }
                     savedCoverPath = newPath
@@ -527,7 +533,13 @@ class PlaylistViewModel @Inject constructor(
             } else if (coverImageUri == null) {
                 currentPlaylist.coverImageUri?.let { oldPath ->
                     if (oldPath.contains("playlist_cover_")) {
-                        try { File(oldPath).delete() } catch (e: Exception) {}
+                        val filePath = if (oldPath.startsWith("file://")) {
+                            Uri.parse(oldPath).path ?: oldPath
+                        } else {
+                            oldPath
+                        }
+                        runCatching { File(filePath).delete() }
+                            .onFailure { Timber.tag("PlaylistViewModel").w(it, "Failed to delete removed playlist cover") }
                     }
                 }
                 savedCoverPath = null
@@ -957,25 +969,25 @@ class PlaylistViewModel @Inject constructor(
                     val firstPlaylistName = sanitizeFileName(playlistsWithSongs.first().first.name)
                     val zipFileName = "Playlists_${firstPlaylistName}_and_${playlistsWithSongs.size - 1}_more.zip"
                     shareFile = File(context.cacheDir, zipFileName)
-                    val outputStream = FileOutputStream(shareFile)
+                    FileOutputStream(shareFile).use { outputStream ->
+                        java.util.zip.ZipOutputStream(outputStream).use { zipOut ->
+                            val usedNames = mutableSetOf<String>()
+                            playlistsWithSongs.forEach { (playlist, songs) ->
+                                val m3uContent = m3uManager.generateM3u(playlist, songs)
+                                val baseName = sanitizeFileName(playlist.name)
+                                var entryName = "$baseName.m3u"
+                                var counter = 1
+                                while (usedNames.contains(entryName)) {
+                                    entryName = "${baseName}_$counter.m3u"
+                                    counter++
+                                }
+                                usedNames.add(entryName)
 
-                    java.util.zip.ZipOutputStream(outputStream).use { zipOut ->
-                        val usedNames = mutableSetOf<String>()
-                        playlistsWithSongs.forEach { (playlist, songs) ->
-                            val m3uContent = m3uManager.generateM3u(playlist, songs)
-                            val baseName = sanitizeFileName(playlist.name)
-                            var entryName = "$baseName.m3u"
-                            var counter = 1
-                            while (usedNames.contains(entryName)) {
-                                entryName = "${baseName}_$counter.m3u"
-                                counter++
+                                val entry = java.util.zip.ZipEntry(entryName)
+                                zipOut.putNextEntry(entry)
+                                zipOut.write(m3uContent.toByteArray())
+                                zipOut.closeEntry()
                             }
-                            usedNames.add(entryName)
-
-                            val entry = java.util.zip.ZipEntry(entryName)
-                            zipOut.putNextEntry(entry)
-                            zipOut.write(m3uContent.toByteArray())
-                            zipOut.closeEntry()
                         }
                     }
 

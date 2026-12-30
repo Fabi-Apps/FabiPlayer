@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.settings.search
+package com.fabian.player.presentation.settings.search
 
 import android.content.Context
 import com.fabian.player.R
@@ -23,7 +23,9 @@ object SettingsFuzzySearchEngine {
         val scoredResults = registry.mapNotNull { spec ->
             val title = spec.getTitle(context)
             val subtitle = spec.getSubtitle(context) ?: ""
-            val categoryTitle = runCatching { context.getString(spec.category.titleRes) }.getOrDefault("")
+            val categoryTitle = spec.category?.let { category ->
+                runCatching { context.getString(category.titleRes) }.getOrDefault("")
+            }.orEmpty()
 
             val keywordStrings = spec.keywordsRes.mapNotNull { id ->
                 runCatching { context.getString(id) }.getOrNull()

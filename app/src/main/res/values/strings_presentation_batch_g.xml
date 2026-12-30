@@ -189,6 +189,7 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string name="presentation_batch_g_topbar_cd_changelog">Changelog</string>
     <string name="presentation_batch_g_lyrics_mode_synced">Synced</string>
     <string name="presentation_batch_g_lyrics_mode_static">Static</string>
+    <string name="presentation_batch_g_lyrics_cd_expand">Expand lyrics</string>
     <string name="presentation_batch_g_lyrics_cd_options">Lyrics options</string>
     <string name="presentation_batch_g_streaming_title">Cloud Streaming</string>
     <string name="presentation_batch_g_streaming_subtitle">Stream music from your cloud accounts</string>
@@ -235,6 +236,7 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string name="presentation_batch_g_stats_overview_top_track">Top track</string>
     <string name="presentation_batch_g_stats_overview_top_track_line">%1$s • %2$d plays</string>
     <string name="presentation_batch_g_recently_played_title">Recently Played</string>
+    <string name="presentation_batch_g_recently_played_open_all_cd">View all recently played</string>
     <string name="presentation_batch_g_lyrics_offset_minus_half">−.5</string>
     <string name="presentation_batch_g_lyrics_offset_minus_point_one">−.1</string>
     <string name="presentation_batch_g_lyrics_offset_plus_point_one">+.1</string>
@@ -646,6 +648,24 @@ Backslash (\) can be used to escape character delimiters.</string>
     <string-array name="presentation_batch_g_changelog_v091_improvements">
         <item>Enabled horizontal (landscape) screen rotation across the application.</item>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
+    </string-array>
+
+    <!-- 0.9.15 -->
+    <string-array name="presentation_batch_g_changelog_v0915_fixes">
+        <item>Updated album grids, detail headers, song information sheets, and mix sheets to track live window dimensions during split-screen and orientation changes.</item>
+        <item>Restored full 48 dp touch targets on compact icon buttons across the top bar, search results, queue sheet, lyrics panel, folder breadcrumbs, settings, and mini-game overlay, and added missing accessibility descriptions.</item>
+        <item>Added navigation bar spacing to the Quick Fill dialog and Updates screen so floating controls and lists no longer sit behind system bars.</item>
+        <item>Prevented unsafe null crashes across song info sheets, cover art croppers, backup restore, and Equalizer header collapse calculations.</item>
+        <item>Migrated all project, issue tracker, update checker, and documentation links to github.com/Fabi-Apps/FabiPlayer.</item>
+    </string-array>
+
+    <!-- 0.9.14 -->
+    <string-array name="presentation_batch_g_changelog_v0914_fixes">
+        <item>Aligned initial values for Tap background closes player and Album art quality with stored preferences, and restricted each settings reset function so it only restores options belonging to its own category.</item>
+        <item>Stopped About, Updates, and Licenses from appearing under Playback in settings search results.</item>
+        <item>Unified the default lyrics blur strength to 1.5, kept slider values strictly within the valid range, and prevented potential crashes when saving lyrics if playback state changes.</item>
+        <item>Fixed a resource leak and empty temporary file issue when reading inaccessible audio links, improved temporary filename handling for lyrics, ensured playlist cover deletions log failures and ZIP exports close streams properly, made M3U playlist name imports safer, and protected playlist reordering against out-of-range indices.</item>
+        <item>Added safety checks for invalid cover image dimensions, non-finite BPM values during smart crossfades, and dynamic window resizing on the About screen header.</item>
     </string-array>
 
     <!-- 0.9.13 -->

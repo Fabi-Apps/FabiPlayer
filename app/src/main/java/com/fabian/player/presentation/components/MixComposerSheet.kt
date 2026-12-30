@@ -1,4 +1,4 @@
-﻿@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.fabian.player.presentation.components
 
@@ -55,6 +55,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
+import com.fabian.player.presentation.utils.rememberWindowHeightDp
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
@@ -148,7 +149,7 @@ fun MixComposerSheet(
         unfocusedIndicatorColor = Color.Transparent,
         disabledIndicatorColor = Color.Transparent,
     )
-    val maxHeight = LocalConfiguration.current.screenHeightDp.dp * .94f
+    val maxHeight = rememberWindowHeightDp() * .94f
     val page = when { preview != null -> MixComposerPage.Preview; refining -> MixComposerPage.Refine; else -> MixComposerPage.Request }
     val composerTitle = stringResource(if (isDailyMix) R.string.mix_tune_today else R.string.mix_title)
     val requestScroll = rememberScrollState()

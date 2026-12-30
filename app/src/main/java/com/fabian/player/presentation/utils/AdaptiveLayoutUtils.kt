@@ -58,6 +58,18 @@ fun rememberWindowWidthDp(): Dp {
 }
 
 @Composable
+fun rememberWindowHeightDp(): Dp {
+    val windowInfo = LocalWindowInfo.current
+    val configuration = LocalConfiguration.current
+    val containerHeightDp = windowInfo.containerDpSize.height
+    return if (containerHeightDp.isSpecified && containerHeightDp.value.isFinite() && containerHeightDp > 0.dp) {
+        containerHeightDp
+    } else {
+        configuration.screenHeightDp.dp
+    }
+}
+
+@Composable
 fun rememberIsLandscapeOrWideLayout(): Boolean {
     val windowInfo = LocalWindowInfo.current
     val configuration = LocalConfiguration.current

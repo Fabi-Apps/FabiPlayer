@@ -74,6 +74,20 @@ data class ChangelogVersion(
 @Composable
 private fun changelogVersions(): List<ChangelogVersion> = listOf(
     ChangelogVersion(
+        version = "0.9.15",
+        date = "2026-12-30",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_saneamiento, R.array.presentation_batch_g_changelog_v0915_fixes)
+        )
+    ),
+    ChangelogVersion(
+        version = "0.9.14",
+        date = "2026-12-30",
+        sections = listOf(
+            ChangelogSection(R.string.presentation_batch_g_changelog_sec_saneamiento, R.array.presentation_batch_g_changelog_v0914_fixes)
+        )
+    ),
+    ChangelogVersion(
         version = "0.9.13",
         date = "2026-12-11",
         sections = listOf(
@@ -319,7 +333,7 @@ fun ChangelogDialog(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val changelogUrl = "https://github.com/fabianfamr/FabiPlayer"
+    val changelogUrl = "https://github.com/Fabi-Apps/FabiPlayer"
     val changelog = changelogVersions()
     val currentVersionEntry = remember(changelog) {
         changelog.firstOrNull { it.version == BuildConfig.VERSION_NAME } ?: changelog.first()

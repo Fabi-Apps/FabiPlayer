@@ -111,8 +111,9 @@ fun DailyMixSection(
         )
     }
 
-    if (showSongInfoSheet && selectedSongForInfo != null) {
-        val song = selectedSongForInfo!!
+    val songForInfo = selectedSongForInfo
+    if (showSongInfoSheet && songForInfo != null) {
+        val song = songForInfo
         SongInfoBottomSheet(
             song = song,
             isFavorite = favoriteSongIds.contains(song.id),

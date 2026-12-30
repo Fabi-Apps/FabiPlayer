@@ -534,19 +534,21 @@ fun BrickBreakerOverlay(
                             fontWeight = FontWeight.SemiBold
                         )
                     }
-                    IconButton(
-                        onClick = onClose,
-                        colors = IconButtonDefaults.filledIconButtonColors(
-                            containerColor = colorScheme.surfaceContainerHigh,
-                            contentColor = colorScheme.onSurfaceVariant
-                        ),
-                        modifier = Modifier.size(32.dp)
-                    ) {
-                        Icon(
-                            Icons.Outlined.Close,
-                            contentDescription = stringResource(R.string.presentation_batch_g_brick_cd_close),
-                            modifier = Modifier.size(18.dp)
-                        )
+                    IconButton(onClick = onClose) {
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                                .background(colorScheme.surfaceContainerHigh),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                Icons.Outlined.Close,
+                                contentDescription = stringResource(R.string.presentation_batch_g_brick_cd_close),
+                                tint = colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                     }
                 }
             }

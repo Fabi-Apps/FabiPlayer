@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.update
+package com.fabian.player.data.update
 
 import android.os.Build
 import com.fabian.player.BuildConfig
@@ -46,12 +46,12 @@ class AppReleaseSource @Inject constructor(
     }
 
     companion object {
-        private const val PROJECT_URL = "https://github.com/fabianfamr/FabiPlayer"
+        private const val PROJECT_URL = "https://github.com/Fabi-Apps/FabiPlayer"
 
         /** Release applicationId; debug builds add a suffix but should still see real releases. */
         internal const val PUBLISHED_PACKAGE = "com.fabian.player"
         private const val GITHUB_RELEASES_API =
-            "https://api.github.com/repos/fabianfamr/FabiPlayer/releases?per_page=30"
+            "https://api.github.com/repos/Fabi-Apps/FabiPlayer/releases?per_page=30"
 
         /**
          * Newest stable release (not draft and not prerelease) with an APK for one of [supportedAbis].

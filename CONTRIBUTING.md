@@ -6,7 +6,7 @@ conventions that aren't obvious from the code alone.
 ## Getting started
 
 ```sh
-git clone https://github.com/fabianfamr/FabiPlayer.git
+git clone https://github.com/Fabi-Apps/FabiPlayer.git
 cd FabiPlayer
 
 # Universal debug APK for local installation

@@ -1,4 +1,4 @@
-﻿@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.fabian.player.presentation.components
 
@@ -71,6 +71,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import com.fabian.player.presentation.utils.rememberWindowHeightDp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -324,12 +325,12 @@ fun SongInfoBottomSheet(
     val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { 2 })
     val scope = androidx.compose.runtime.rememberCoroutineScope()
 
-    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val windowHeightDp = rememberWindowHeightDp()
     val safeInsets = WindowInsets.safeDrawing.asPaddingValues()
     // Keep the pager from growing past the screen on small devices: the sheet header and
     // grab handle take ~180dp; never shrink below 280dp so content stays usable.
     val maxPagerHeight = (
-        configuration.screenHeightDp.dp -
+        windowHeightDp -
             safeInsets.calculateTopPadding() -
             safeInsets.calculateBottomPadding() -
             180.dp

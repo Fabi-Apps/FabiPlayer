@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.musicbrainz
+package com.fabian.player.data.musicbrainz
 
 import android.os.SystemClock
 import com.fabian.player.BuildConfig
@@ -38,7 +38,7 @@ class MusicBrainzApiService @Inject constructor(
                     .header(
                         "User-Agent",
                         "FabiPlayer/${BuildConfig.VERSION_NAME} " +
-                            "(https://github.com/fabianfamr/FabiPlayer)"
+                            "(https://github.com/Fabi-Apps/FabiPlayer)"
                     )
                     .header("Accept", "application/json")
                     .build()

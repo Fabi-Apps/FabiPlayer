@@ -245,6 +245,7 @@
     <string name="presentation_batch_g_list_cd_playing">Reproduciendo</string>
     <string name="presentation_batch_g_list_cd_selected">Seleccionado</string>
     <string name="presentation_batch_g_list_song_artist_album">%1$s • %2$s</string>
+    <string name="presentation_batch_g_lyrics_cd_expand">Expandir letras</string>
     <string name="presentation_batch_g_lyrics_cd_options">Opciones de letras</string>
     <string name="presentation_batch_g_lyrics_mode_static">Estáticas</string>
     <string name="presentation_batch_g_lyrics_mode_synced">Sincronizadas</string>
@@ -266,6 +267,7 @@
     <string name="presentation_batch_g_presets_empty">Aún no hay preajustes personalizados guardados.</string>
     <string name="presentation_batch_g_presets_saved_title">Preajustes guardados</string>
     <string name="presentation_batch_g_recently_played_title">Reproducido recientemente</string>
+    <string name="presentation_batch_g_recently_played_open_all_cd">Ver todo lo reproducido recientemente</string>
     <string name="presentation_batch_g_selection_all">Todos</string>
     <string name="presentation_batch_g_selection_cd_like">Marcar la selección como favorita</string>
     <string name="presentation_batch_g_selection_cd_more">Más opciones</string>
@@ -643,6 +645,24 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
     <string-array name="presentation_batch_g_changelog_v091_improvements">
         <item>Se habilitó la rotación horizontal de la pantalla en toda la aplicación.</item>
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
+    </string-array>
+
+    <!-- 0.9.15 -->
+    <string-array name="presentation_batch_g_changelog_v0915_fixes">
+        <item>Se actualizaron las cuadrículas de álbumes, encabezados de detalle y hojas de información y mezcla para responder en tiempo real al tamaño de ventana al rotar la pantalla o usar pantalla dividida.</item>
+        <item>Se ampliaron las áreas táctiles a 48 dp en los botones compactos de la barra superior, resultados de búsqueda, cola, panel de letras, carpetas, ajustes y minijuego, además de completar sus descripciones de accesibilidad.</item>
+        <item>Se ajustaron los márgenes respecto a la barra de navegación en Llenado rápido y Actualizaciones para evitar superposiciones con los controles inferiores.</item>
+        <item>Se eliminaron posibles cierres por valores nulos en hojas de canción, recorte de portadas, restauración de copias y cálculo del encabezado del ecualizador.</item>
+        <item>Se actualizaron todos los enlaces del repositorio, seguimiento de errores, comprobación de actualizaciones y documentación a github.com/Fabi-Apps/FabiPlayer.</item>
+    </string-array>
+
+    <!-- 0.9.14 -->
+    <string-array name="presentation_batch_g_changelog_v0914_fixes">
+        <item>Se alinearon los valores iniciales de Cerrar reproductor al tocar el fondo y Calidad de carátulas con las preferencias guardadas, y se limitó cada función de restablecimiento para que solo restaure los ajustes de su propia categoría.</item>
+        <item>Se corrigió la búsqueda de ajustes para que Acerca de, Actualizaciones y Licencias no aparezcan agrupados bajo Reproducción.</item>
+        <item>Se unificó la intensidad predeterminada del desenfoque de letras en 1.5, se limitó el valor al rango válido del deslizador y se evitaron posibles cierres al guardar letras si cambia la canción activa.</item>
+        <item>Se corrigió una fuga de recursos y la creación de archivos temporales vacíos al abrir enlaces de audio inaccesibles, se protegió el nombre de archivos temporales de letras, se aseguró el cierre de archivos ZIP al exportar listas, se hizo más segura la importación de nombres M3U y se protegieron los índices al reordenar listas.</item>
+        <item>Se añadieron comprobaciones de seguridad para imágenes de portada con dimensiones inválidas, valores de BPM no válidos en el cruce inteligente y cambios de tamaño de ventana en el encabezado de Acerca de.</item>
     </string-array>
 
     <!-- 0.9.13 -->

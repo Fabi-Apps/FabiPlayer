@@ -1,4 +1,4 @@
-﻿@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class, ExperimentalLayoutApi::class)
 
 package com.fabian.player.presentation.screens
 
@@ -150,7 +150,14 @@ fun QuickFillContent(
                                label = { Text(stringResource(R.string.presentation_batch_b_search_songs_label)) },
                                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                                trailingIcon = if (searchQuery.isNotEmpty()) {
-                                   { IconButton(onClick = { searchQuery = "" }) { Icon(Icons.Rounded.Clear, null) } }
+                                   {
+                                       IconButton(onClick = { searchQuery = "" }) {
+                                           Icon(
+                                               Icons.Rounded.Clear,
+                                               contentDescription = stringResource(R.string.cd_clear_search)
+                                           )
+                                       }
+                                   }
                                } else null,
                                singleLine = true,
                                shape = RoundedCornerShape(16.dp),
@@ -168,23 +175,26 @@ fun QuickFillContent(
                             else songs.filter { it.title.contains(searchQuery, true) || it.artist.contains(searchQuery, true) }.toImmutableList()
                         }
                         
+                        val bottomListPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 100.dp
+
                         SongPickerList(
                             filteredSongs = filteredSongs,
                             isLoading = false,
                             selectedSongIds = selectedSongIds,
                             modifier = Modifier.weight(1f),
                             albumShape = CircleShape,
-                            contentPadding = PaddingValues(bottom = 100.dp)
+                            contentPadding = PaddingValues(bottom = bottomListPadding)
                         )
                     }
                 } else {
+                    val bottomGridPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 100.dp
                     GenreValidatorContent(
                         selectedGenre = selectedGenre,
                         customGenres = customGenres,
                         customGenreIcons = customGenreIcons,
                         onGenreSelected = { selectedGenre = it },
                         onAddCustomGenre = onAddCustomGenre,
-                        contentPadding = PaddingValues(bottom = 100.dp)
+                        contentPadding = PaddingValues(bottom = bottomGridPadding)
                     )
                 }
             }
@@ -195,11 +205,12 @@ fun QuickFillContent(
         Surface(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .imePadding()
                 .padding(16.dp)
-                .padding(bottom = 16.dp)
+                .padding(bottom = 8.dp)
                 .fillMaxWidth()
-                .height(64.dp)
-                .imePadding(),
+                .height(64.dp),
             shape = AbsoluteSmoothCornerShape(32.dp, 60),
             color = MaterialTheme.colorScheme.surfaceContainerHighest,
             tonalElevation = 6.dp,
@@ -267,8 +278,9 @@ fun QuickFillContent(
                             step = 1
                         } else {
                             val songsToUpdate = songs.filter { selectedSongIds[it.id] == true }
-                            if (songsToUpdate.isNotEmpty() && selectedGenre != null) {
-                                onApply(songsToUpdate, selectedGenre!!)
+                            val genre = selectedGenre
+                            if (songsToUpdate.isNotEmpty() && genre != null) {
+                                onApply(songsToUpdate, genre)
                             }
                         }
                     },

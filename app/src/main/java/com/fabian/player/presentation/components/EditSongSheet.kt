@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -232,9 +232,10 @@ private fun EditSongContent(
         }
     }
 
-    if (showCoverArtCropper && pendingCoverArtUri != null) {
+    val cropSourceUri = pendingCoverArtUri
+    if (showCoverArtCropper && cropSourceUri != null) {
         CoverArtCropperDialog(
-            sourceUri = pendingCoverArtUri!!,
+            sourceUri = cropSourceUri,
             onDismiss = {
                 showCoverArtCropper = false
                 pendingCoverArtUri = null
@@ -1092,14 +1093,16 @@ fun CoverArtCropperDialog(
                                 .background(MaterialTheme.colorScheme.surfaceDim)
                                 .clipToBounds()
                         ) {
+                            val currentError = loadError
+                            val currentBitmap = loadedBitmap
                             when {
                                 isLoading -> {
                                     LoadingIndicator(modifier = Modifier.align(Alignment.Center))
                                 }
 
-                                loadError != null -> {
+                                currentError != null -> {
                                     Text(
-                                        text = loadError!!,
+                                        text = currentError,
                                         style = MaterialTheme.typography.bodyMedium,
                                         modifier = Modifier
                                             .align(Alignment.Center)
@@ -1108,8 +1111,8 @@ fun CoverArtCropperDialog(
                                     )
                                 }
 
-                                 loadedBitmap != null -> {
-                                    val bitmap = loadedBitmap!!
+                                currentBitmap != null && currentBitmap.width > 0 && currentBitmap.height > 0 -> {
+                                    val bitmap = currentBitmap
                                     val baseScale = maxOf(containerSize / bitmap.width, containerSize / bitmap.height)
                                     val displayWidth = with(LocalDensity.current) { (bitmap.width * baseScale).toDp() }
                                     val displayHeight = with(LocalDensity.current) { (bitmap.height * baseScale).toDp() }

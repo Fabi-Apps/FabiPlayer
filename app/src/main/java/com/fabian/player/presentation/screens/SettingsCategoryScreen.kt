@@ -644,13 +644,17 @@ fun SettingsCategoryScreen(
                                         subtitle = when {
                                             m3uSyncState.error != null -> m3uSyncState.error.orEmpty()
                                             m3uSyncState.lastReport != null -> {
-                                                val report = m3uSyncState.lastReport!!
-                                                stringResource(
-                                                    R.string.setcat_m3u_sync_result,
-                                                    report.changed,
-                                                    report.conflicts.size,
-                                                    report.unresolvedEntries,
-                                                )
+                                                val report = m3uSyncState.lastReport
+                                                if (report != null) {
+                                                    stringResource(
+                                                        R.string.setcat_m3u_sync_result,
+                                                        report.changed,
+                                                        report.conflicts.size,
+                                                        report.unresolvedEntries,
+                                                    )
+                                                } else {
+                                                    stringResource(R.string.setcat_m3u_sync_now_subtitle)
+                                                }
                                             }
                                             else -> stringResource(R.string.setcat_m3u_sync_now_subtitle)
                                         },
@@ -1792,7 +1796,8 @@ fun SettingsCategoryScreen(
                 },
                 onSelectionChanged = { settingsViewModel.updateRestorePlanSelection(it) },
                 onConfirm = {
-                    settingsViewModel.restoreFromPlan(importFileUri!!)
+                    val uri = importFileUri ?: return@ImportModuleSelectionDialog
+                    settingsViewModel.restoreFromPlan(uri)
                     showImportFlow = false
                     importFileUri = null
                 }
@@ -1875,14 +1880,12 @@ private fun BackupInfoNoticeCard(
                 )
             }
 
-            IconButton(
-                onClick = onDismiss,
-                modifier = Modifier.size(28.dp)
-            ) {
+            IconButton(onClick = onDismiss) {
                 Icon(
                     painter = painterResource(R.drawable.rounded_close_24),
                     contentDescription = stringResource(R.string.cd_close_notice),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(20.dp)
                 )
             }
         }
@@ -2740,10 +2743,7 @@ private fun BackupHistoryCard(
                     )
                 }
 
-                IconButton(
-                    onClick = onRemove,
-                    modifier = Modifier.size(36.dp)
-                ) {
+                IconButton(onClick = onRemove) {
                     Icon(
                         imageVector = Icons.Rounded.Delete,
                         contentDescription = stringResource(R.string.cd_remove_from_history),

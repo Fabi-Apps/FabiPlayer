@@ -70,7 +70,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalConfiguration
+import com.fabian.player.presentation.utils.rememberWindowWidthDp
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -185,7 +185,7 @@ fun ArtistDetailScreen(
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode, useNavigationRail)
     var showPlaylistBottomSheet by remember { mutableStateOf(false) }
     var showArtistPlaylistSheet by remember { mutableStateOf(false) }
-    val configuration = LocalConfiguration.current
+    val windowWidthDp = rememberWindowWidthDp()
     val density = LocalDensity.current
     val coroutineScope = rememberCoroutineScope()
     val isDarkTheme = LocalFabiPlayerDarkTheme.current
@@ -214,12 +214,12 @@ fun ArtistDetailScreen(
     val minTopBarHeightPx = with(density) { minTopBarHeight.toPx() }
     val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
     val headerImageRequestSize = remember(
-        configuration.screenWidthDp,
+        windowWidthDp,
         density.density,
         maxTopBarHeightPx
     ) {
         Size(
-            width = with(density) { configuration.screenWidthDp.dp.roundToPx() },
+            width = with(density) { windowWidthDp.roundToPx() },
             height = maxTopBarHeightPx.roundToInt()
         )
     }
@@ -235,7 +235,8 @@ fun ArtistDetailScreen(
     }
     val collapseFraction by remember(minTopBarHeightPx, maxTopBarHeightPx) {
         derivedStateOf {
-            1f - ((topBarHeight.value - minTopBarHeightPx) / (maxTopBarHeightPx - minTopBarHeightPx)).coerceIn(0f, 1f)
+            val range = (maxTopBarHeightPx - minTopBarHeightPx).coerceAtLeast(1f)
+            1f - ((topBarHeight.value - minTopBarHeightPx) / range).coerceIn(0f, 1f)
         }
     }
 

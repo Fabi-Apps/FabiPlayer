@@ -56,7 +56,13 @@ class M3uManager @Inject constructor(
         context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
             val nameIndex = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
             if (nameIndex != -1 && cursor.moveToFirst()) {
-                playlistName = cursor.getString(nameIndex).removeSuffix(".m3u").removeSuffix(".m3u8")
+                val rawName = cursor.getString(nameIndex)
+                val cleanedName = rawName
+                    ?.replace(Regex("\\.m3u8?$", RegexOption.IGNORE_CASE), "")
+                    ?.trim()
+                if (!cleanedName.isNullOrBlank()) {
+                    playlistName = cleanedName
+                }
             }
         }
 

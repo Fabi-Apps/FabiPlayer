@@ -1062,7 +1062,7 @@ object SettingsRegistry {
                 itemKey = "item_about_app",
                 titleRes = R.string.setcat_about_fabiplayer_title,
                 subtitleRes = R.string.setcat_about_fabiplayer_subtitle,
-                category = SettingsCategory.PLAYBACK, // fallback category since ABOUT enum entry was removed
+                category = null,
                 subscreenRoute = Screen.About.route,
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("version", "credits", "about", "info", "app")
@@ -1072,7 +1072,7 @@ object SettingsRegistry {
                 itemKey = "item_updates",
                 titleRes = R.string.updates_title,
                 subtitleRes = R.string.updates_settings_subtitle,
-                category = SettingsCategory.PLAYBACK, // fallback category
+                category = null,
                 subscreenRoute = Screen.Updates.route,
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("update", "upgrade", "version", "alpha", "stable", "f-droid", "github", "channel")
@@ -1082,7 +1082,7 @@ object SettingsRegistry {
                 itemKey = "item_about_licenses",
                 titleRes = R.string.about_licenses_title,
                 subtitleRes = R.string.about_licenses_subtitle,
-                category = SettingsCategory.PLAYBACK,
+                category = null,
                 subscreenRoute = Screen.Licenses.route,
                 type = SettingType.NAVIGABLE_CARD,
                 keywordsStatic = listOf("licenses", "open source", "third party", "notices", "attribution", "fonts")

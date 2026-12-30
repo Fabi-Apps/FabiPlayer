@@ -112,7 +112,7 @@ data class SettingsUiState(
     val showScrollbar: Boolean = true,
     val albumArtQuality: AlbumArtQuality = AlbumArtQuality.HIGH,
     val albumArtCacheLimitMb: Int = 200,
-    val tapBackgroundClosesPlayer: Boolean = true,
+    val tapBackgroundClosesPlayer: Boolean = false,
     val miniPlayerSwipeToSkip: Boolean = false,
     val autoplayOnSkip: Boolean = true,
     val previousButtonBehavior: PreviousButtonBehavior = PreviousButtonBehavior.DEFAULT,
@@ -1065,7 +1065,7 @@ class SettingsViewModel @Inject constructor(
 
     fun updateAnimatedLyricsBlurStrength(strength: Float) {
         viewModelScope.launch {
-            val normalized = (strength * 10f).roundToInt() / 10f
+            val normalized = ((strength * 10f).roundToInt() / 10f).coerceIn(0f, 2f)
             if (normalized < 0.05f) {
                 userPreferencesRepository.setAnimatedLyricsBlurEnabled(false)
                 userPreferencesRepository.setAnimatedLyricsBlurStrength(0f)
@@ -1191,8 +1191,6 @@ class SettingsViewModel @Inject constructor(
             themePreferencesRepository.setInterfaceScale(100)
             userPreferencesRepository.setShowScrollbar(true)
             userPreferencesRepository.setShowPlayerFileInfo(true)
-            userPreferencesRepository.setImmersiveLyricsEnabled(false)
-            userPreferencesRepository.setImmersiveLyricsTimeout(4000L)
             userPreferencesRepository.setNavBarCornerRadius(32)
             userPreferencesRepository.setNavBarCompactMode(false)
             themePreferencesRepository.setGlobalNowPlayingThemeEnabled(true)
@@ -1204,23 +1202,14 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             userPreferencesRepository.setAutoScanLrcFiles(false)
             userPreferencesRepository.setExternalLyricsEnabled(false)
-            userPreferencesRepository.setExternalArtistImagesEnabled(false)
-            userPreferencesRepository.setShowQueueHistory(false)
-            userPreferencesRepository.setReplayGainEnabled(false)
-            userPreferencesRepository.setReplayGainUseAlbumGain(false)
-            userPreferencesRepository.setCrossfadeDuration(2000)
-            userPreferencesRepository.setSmartCrossfadeEnabled(false)
-            userPreferencesRepository.setShowScrollbar(true)
-            userPreferencesRepository.setTapBackgroundClosesPlayer(true)
+            userPreferencesRepository.setImmersiveLyricsEnabled(false)
+            userPreferencesRepository.setImmersiveLyricsTimeout(4000L)
             userPreferencesRepository.setUseAnimatedLyrics(false)
             userPreferencesRepository.setAnimatedLyricsBlurEnabled(true)
             userPreferencesRepository.setAnimatedLyricsBlurStrength(1.5f)
             lyricsAiPreferencesRepository.setShowLyricsRomanization(true)
             lyricsAiPreferencesRepository.setShowLyricsTranslation(true)
             userPreferencesRepository.setLyricsSourcePreference(LyricsSourcePreference.EMBEDDED_FIRST)
-            userPreferencesRepository.setMinSongDuration(10000)
-            userPreferencesRepository.setMinTracksPerAlbum(1)
-            userPreferencesRepository.setMinTracksPerArtist(1)
         }
     }
 
@@ -1238,7 +1227,6 @@ class SettingsViewModel @Inject constructor(
             userPreferencesRepository.setReplayGainEnabled(false)
             userPreferencesRepository.setReplayGainUseAlbumGain(false)
             userPreferencesRepository.setCrossfadeDuration(2000)
-            userPreferencesRepository.setShowScrollbar(true)
         }
     }
 
@@ -1257,13 +1245,13 @@ class SettingsViewModel @Inject constructor(
     }
 
     val albumArtQuality: StateFlow<AlbumArtQuality> = userPreferencesRepository.albumArtQualityFlow
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AlbumArtQuality.MEDIUM)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AlbumArtQuality.HIGH)
 
     val useSmoothCorners: StateFlow<Boolean> = userPreferencesRepository.useSmoothCornersFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
     val tapBackgroundClosesPlayer: StateFlow<Boolean> = userPreferencesRepository.tapBackgroundClosesPlayerFlow
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     val useFolderAlbumArt: StateFlow<Boolean> = userPreferencesRepository.useFolderAlbumArtFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)

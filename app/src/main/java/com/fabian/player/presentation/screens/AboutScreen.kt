@@ -140,8 +140,8 @@ private val AboutMaintainers = listOf(
     FabianMaintainer,
 )
 
-private const val SourceRepoUrl = "https://github.com/fabianfamr/FabiPlayer"
-private const val SponsorUrl = "https://github.com/fabianfamr/FabiPlayer"
+private const val SourceRepoUrl = "https://github.com/Fabi-Apps/FabiPlayer"
+private const val SponsorUrl = "https://github.com/Fabi-Apps/FabiPlayer"
 
 private data class ProjectLink(
     val id: String,
@@ -216,13 +216,12 @@ fun AboutScreen(
     val topBarHeight = remember { Animatable(maxTopBarHeightPx) }
     var collapseFraction by remember { mutableStateOf(0f) }
 
-    LaunchedEffect(topBarHeight.value) {
-        collapseFraction = 1f - (
-            (topBarHeight.value - minTopBarHeightPx) / (maxTopBarHeightPx - minTopBarHeightPx)
-            ).coerceIn(0f, 1f)
+    LaunchedEffect(topBarHeight.value, minTopBarHeightPx, maxTopBarHeightPx) {
+        val range = (maxTopBarHeightPx - minTopBarHeightPx).coerceAtLeast(1f)
+        collapseFraction = 1f - ((topBarHeight.value - minTopBarHeightPx) / range).coerceIn(0f, 1f)
     }
 
-    val nestedScrollConnection = remember {
+    val nestedScrollConnection = remember(minTopBarHeightPx, maxTopBarHeightPx) {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 val delta = available.y
@@ -870,10 +869,11 @@ private fun ContributorAvatar(
         color = containerColor,
         tonalElevation = 2.dp,
     ) {
+        val bitmap = cachedBitmap
         when {
-            cachedBitmap != null -> {
+            bitmap != null -> {
                 Image(
-                    bitmap = cachedBitmap!!,
+                    bitmap = bitmap,
                     contentDescription = stringResource(R.string.cd_contributor_avatar, name),
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop,
@@ -943,12 +943,13 @@ private fun SocialIconButton(
     val context = LocalContext.current
     IconButton(
         onClick = { openUrl(context, url) },
-        modifier = modifier.size(40.dp),
+        modifier = modifier,
     ) {
         Icon(
             painter = painterResource(painterRes),
             contentDescription = contentDescription,
             tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(24.dp),
         )
     }
 }

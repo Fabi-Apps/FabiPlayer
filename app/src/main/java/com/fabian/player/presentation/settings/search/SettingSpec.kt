@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.settings.search
+package com.fabian.player.presentation.settings.search
 
 import androidx.annotation.StringRes
 import androidx.navigation.NavController
@@ -19,7 +19,7 @@ data class SettingSpec(
     val titleStatic: String? = null,
     @StringRes val subtitleRes: Int? = null,
     val subtitleStatic: String? = null,
-    val category: SettingsCategory,
+    val category: SettingsCategory?,
     val subscreenRoute: String,
     val type: SettingType,
     @StringRes val keywordsRes: List<Int> = emptyList(),

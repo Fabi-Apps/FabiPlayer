@@ -1,4 +1,4 @@
-﻿@file:OptIn(
+@file:OptIn(
     ExperimentalMaterial3ExpressiveApi::class,
     ExperimentalMaterial3Api::class,
     kotlinx.coroutines.FlowPreview::class
@@ -38,7 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalConfiguration
+import com.fabian.player.presentation.utils.rememberWindowWidthDp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -110,11 +110,11 @@ fun LibraryAlbumsTab(
     val listState = rememberRestoredLazyListState(albums)
     val dummyListState = rememberLazyListState()
     val dummyGridState = rememberLazyGridState()
-    val configuration = LocalConfiguration.current
-    val albumGridColumns = remember(configuration.screenWidthDp) {
+    val windowWidthDp = rememberWindowWidthDp()
+    val albumGridColumns = remember(windowWidthDp) {
         when {
-            configuration.screenWidthDp >= 840 -> 4
-            configuration.screenWidthDp >= 600 -> 3
+            windowWidthDp >= 840.dp -> 4
+            windowWidthDp >= 600.dp -> 3
             else -> 2
         }
     }

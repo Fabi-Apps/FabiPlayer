@@ -2,6 +2,23 @@
 
 All notable changes to FabiPlayer will be documented in this file.
 
+## [0.9.15] - 2026-12-30
+
+### Fixed & Changed
+- **Live adaptive window sizing across screens & sheets:** Replaced static `LocalConfiguration.current` screen dimension reads with live window bounds in *Library* album grids, *Album* and *Artist* detail headers, *Media Detail Hero*, *Song Info* sheet, and *Mix Composer* sheet so split-screen, foldables, and orientation changes resize immediately without stale dimensions.
+- **Touch targets & accessibility descriptions:** Restored 48 dp minimum interactive touch targets on compact icon buttons across *Home* top bar, *Search* results, *Next Up* queue sheet, *Embedded Lyrics* panel, folder breadcrumbs, *Settings* notices/history, *Recently Added*, *Recently Played*, *About* social links, and the *Brick Breaker* overlay, while adding missing content descriptions for lyrics expansion, *Quick Fill* search clear, and *Recently Played* expand actions.
+- **System bar inset spacing & crash guards:** Added navigation bar insets to the edge-to-edge *Quick Fill* floating action bar/lists and the *Updates* screen, guarded *Equalizer*, *Album Detail*, and *Artist Detail* collapsing headers against division by zero on small window heights, and replaced unsafe `!!` assertions in song info sheets, cover cropper dialogs, *Quick Fill*, *Recently Played*, *Settings*, and *About*.
+- **Repository migration:** Updated all in-app repository URLs, issue tracker links, MusicBrainz User-Agent, GitHub Releases update endpoints, tests, and documentation to `https://github.com/Fabi-Apps/FabiPlayer`.
+
+## [0.9.14] - 2026-12-30
+
+### Fixed
+- **Settings defaults & category resets:** Aligned initial defaults for *Tap background closes player* (`false`) and *Album art quality* (`HIGH`) with stored preferences, and restricted each category reset helper (Appearance, Lyrics, Playback) so it no longer resets unrelated options from other sections.
+- **Settings search categorization:** Removed the incorrect *Playback* category assignment from *About*, *Updates*, and *Licenses* so they no longer appear under Playback searches.
+- **Lyrics blur consistency & stability:** Aligned the default lyrics blur strength to `1.5f` across the lyrics view, clamped values strictly to the slider range (`0.0` to `2.0`), and prevented potential null crashes when saving lyrics from the dialog or lyrics pane.
+- **File handling & playlist safety:** Fixed a stream leak and empty temp-file creation when importing unreadable audio URIs, sanitized temporary lyrics filenames, handled `file://` cover paths and properly closed ZIP export streams when sharing playlists, added null-safety and case-insensitive `.m3u`/`.m3u8` stripping when importing playlists, and added bounds checks during playlist drag-and-drop reordering.
+- **Stability guards across UI and audio:** Added zero-size bitmap checks in the cover art cropper, guarded against non-finite BPM values in smart crossfade planning, and updated the *About* collapsing header to recalculate bounds on window resize without risking division by zero.
+
 ## [0.9.13] - 2026-12-11
 
 ### Fixed

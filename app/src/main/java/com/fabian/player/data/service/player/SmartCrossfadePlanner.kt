@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.service.player
+package com.fabian.player.data.service.player
 
 import com.fabian.player.data.model.Curve
 import com.fabian.player.data.model.TransitionSettings
@@ -79,8 +79,8 @@ object SmartCrossfadePlanner {
     }
 
     fun compatibility(outgoingBpm: Float?, incomingBpm: Float?): BpmCompatibility {
-        val fromBpm = outgoingBpm?.takeIf { it > 0f } ?: return BpmCompatibility.UNKNOWN
-        val toBpm = incomingBpm?.takeIf { it > 0f } ?: return BpmCompatibility.UNKNOWN
+        val fromBpm = outgoingBpm?.takeIf { it.isFinite() && it > 0f } ?: return BpmCompatibility.UNKNOWN
+        val toBpm = incomingBpm?.takeIf { it.isFinite() && it > 0f } ?: return BpmCompatibility.UNKNOWN
         val distance = abs(foldedTempoRatio(fromBpm, toBpm) - 1f)
         return when {
             distance <= ALIGNED_TOLERANCE -> BpmCompatibility.ALIGNED

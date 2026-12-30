@@ -1,11 +1,11 @@
 # FabiPlayer
 
 <p align="center">
-  <a href="https://github.com/fabianfamr/FabiPlayer/releases/latest">
-    <img src="https://img.shields.io/github/v/release/fabianfamr/FabiPlayer?include_prereleases&logo=github&style=for-the-badge&label=Latest%20Release" alt="Latest release">
+  <a href="https://github.com/Fabi-Apps/FabiPlayer/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Fabi-Apps/FabiPlayer?include_prereleases&logo=github&style=for-the-badge&label=Latest%20Release" alt="Latest release">
   </a>
-  <a href="https://github.com/fabianfamr/FabiPlayer/releases">
-    <img src="https://img.shields.io/github/downloads/fabianfamr/FabiPlayer/total?logo=github&style=for-the-badge" alt="Total downloads">
+  <a href="https://github.com/Fabi-Apps/FabiPlayer/releases">
+    <img src="https://img.shields.io/github/downloads/Fabi-Apps/FabiPlayer/total?logo=github&style=for-the-badge" alt="Total downloads">
   </a>
   <img src="https://img.shields.io/badge/Android-11%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 11+">
   <img src="https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge" alt="GPLv3 license">
@@ -59,7 +59,7 @@ LRCLIB and Deezer can be enabled during first-run setup or later from `Settings 
 Clone the repository:
 
 ```sh
-git clone https://github.com/fabianfamr/FabiPlayer.git
+git clone https://github.com/Fabi-Apps/FabiPlayer.git
 cd FabiPlayer
 ```
 
@@ -98,7 +98,7 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :baselineprofile:generateBaseli
 GitHub releases are available at:
 
 ```text
-https://github.com/fabianfamr/FabiPlayer/releases
+https://github.com/Fabi-Apps/FabiPlayer/releases
 ```
 
 Obtainium app id:
@@ -109,7 +109,7 @@ com.fabian.player
 
 ### Alpha / Prerelease builds
 
-Pre-releases are tagged like `v0.4.0-alpha.N` on the [releases page](https://github.com/fabianfamr/FabiPlayer/releases).
+Pre-releases are tagged like `v0.4.0-alpha.N` on the [releases page](https://github.com/Fabi-Apps/FabiPlayer/releases).
 
 To install one, download the APK for your device from the release assets and sideload it: `arm64-v8a` fits most modern devices, `armeabi-v7a` is for older 32-bit ones.
 

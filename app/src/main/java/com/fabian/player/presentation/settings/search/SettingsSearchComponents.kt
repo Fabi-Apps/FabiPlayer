@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.settings.search
+package com.fabian.player.presentation.settings.search
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -98,7 +98,7 @@ fun SettingsSearchResultsContent(
     ) {
         // Group items by category across all sections
         val seenKeys = mutableSetOf<String>()
-        val groupedByCategory = mutableMapOf<SettingsCategory, MutableList<SearchResultItem>>()
+        val groupedByCategory = mutableMapOf<SettingsCategory?, MutableList<SearchResultItem>>()
         for (section in results) {
             for (resItem in section.items) {
                 if (seenKeys.add(resItem.spec.itemKey)) {
@@ -110,7 +110,7 @@ fun SettingsSearchResultsContent(
         groupedByCategory.forEach { (category, items) ->
             item {
                 Text(
-                    text = stringResource(category.titleRes),
+                    text = stringResource(category?.titleRes ?: R.string.setcat_about_fabiplayer_title),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -123,7 +123,8 @@ fun SettingsSearchResultsContent(
                 ExpressiveSettingsGroup {
                     items.forEachIndexed { index, resultItem ->
                         val spec = resultItem.spec
-                        val accentColor = colorScheme.settingsAccentColor(spec.category.iconTone)
+                        val accentColor = spec.category?.let { colorScheme.settingsAccentColor(it.iconTone) }
+                            ?: colorScheme.primary
                         val total = items.size
                         val shape = settingsGroupItemShape(index, total)
 

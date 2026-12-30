@@ -13,19 +13,20 @@ import java.util.Locale
 import timber.log.Timber
 
 internal fun createTempAudioFileFromUri(context: Context, uri: Uri): File? {
+    var tempFile: File? = null
     return try {
         val fileExtension = resolveAudioFileExtension(context, uri)
-        val inputStream = context.contentResolver.openInputStream(uri)
-        val tempFile = File.createTempFile("fabiplayer_audio_", fileExtension, context.cacheDir)
+        val inputStream = context.contentResolver.openInputStream(uri) ?: return null
+        tempFile = File.createTempFile("fabiplayer_audio_", fileExtension, context.cacheDir)
         tempFile.deleteOnExit()
-        val outputStream = FileOutputStream(tempFile)
-        inputStream?.use { input ->
-            outputStream.use { output ->
+        inputStream.use { input ->
+            FileOutputStream(tempFile).use { output ->
                 input.copyTo(output)
             }
         }
         tempFile
     } catch (error: Exception) {
+        tempFile?.delete()
         Timber.tag("AudioMetadataUtils").e(error, "Error creating temp file from URI: $uri")
         null
     }
@@ -44,9 +45,11 @@ internal fun resolveAudioFileExtension(context: Context, uri: Uri): String {
                 val displayNameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
                 if (displayNameIndex != -1) {
                     val displayName = cursor.getString(displayNameIndex)
-                    val dotIndex = displayName.lastIndexOf('.')
-                    if (dotIndex > 0 && dotIndex < displayName.lastIndex) {
-                        extension = displayName.substring(dotIndex + 1)
+                    if (!displayName.isNullOrBlank()) {
+                        val dotIndex = displayName.lastIndexOf('.')
+                        if (dotIndex > 0 && dotIndex < displayName.lastIndex) {
+                            extension = displayName.substring(dotIndex + 1)
+                        }
                     }
                 }
             }

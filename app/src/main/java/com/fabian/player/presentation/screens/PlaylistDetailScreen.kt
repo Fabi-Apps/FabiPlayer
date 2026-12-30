@@ -305,20 +305,25 @@ fun PlaylistDetailScreen(
     val reorderableState = rememberReorderableLazyListState(
         lazyListState = listState,
         onMove = { from, to ->
-            localReorderableEntries = localReorderableEntries.toMutableList().apply {
-                add(to.index, removeAt(from.index))
+            val currentList = localReorderableEntries
+            if (from.index in currentList.indices && to.index in currentList.indices) {
+                localReorderableEntries = currentList.toMutableList().apply {
+                    add(to.index, removeAt(from.index))
+                }
+                if (lastMovedFrom == null) {
+                    lastMovedFrom = from.index
+                }
+                lastMovedTo = to.index
             }
-            if (lastMovedFrom == null) {
-                lastMovedFrom = from.index
-            }
-            lastMovedTo = to.index
         }
     )
 
     LaunchedEffect(reorderableState.isAnyItemDragging, isEditablePlaylist) {
-        if (isEditablePlaylist && !reorderableState.isAnyItemDragging && lastMovedFrom != null && lastMovedTo != null) {
+        val fromIndex = lastMovedFrom
+        val toIndex = lastMovedTo
+        if (isEditablePlaylist && !reorderableState.isAnyItemDragging && fromIndex != null && toIndex != null) {
             currentPlaylist?.let {
-                playlistViewModel.reorderSongsInPlaylist(it.id, lastMovedFrom!!, lastMovedTo!!)
+                playlistViewModel.reorderSongsInPlaylist(it.id, fromIndex, toIndex)
             }
             lastMovedFrom = null
             lastMovedTo = null

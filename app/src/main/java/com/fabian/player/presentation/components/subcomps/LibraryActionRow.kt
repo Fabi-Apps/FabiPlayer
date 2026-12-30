@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components.subcomps
+package com.fabian.player.presentation.components.subcomps
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -57,11 +57,13 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
@@ -575,15 +577,31 @@ fun Breadcrumbs(
         // At the root there is nowhere to go back to, so a disabled back arrow just reads as a
         // broken control. Show a Home icon instead to say "this is the top".
         val isAtRoot = currentFolderPath == null
-        FilledTonalIconButton(
+        IconButton(
             onClick = onNavigateBack,
-            modifier = Modifier.size(36.dp),
             enabled = !isAtRoot
         ) {
-            if (isAtRoot) {
-                Icon(Icons.Rounded.Home, contentDescription = stringResource(R.string.tab_home))
-            } else {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.auth_cd_back))
+            Surface(
+                modifier = Modifier.size(36.dp),
+                shape = CircleShape,
+                color = if (isAtRoot) {
+                    MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f)
+                } else {
+                    MaterialTheme.colorScheme.secondaryContainer
+                },
+                contentColor = if (isAtRoot) {
+                    MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.5f)
+                } else {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                }
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    if (isAtRoot) {
+                        Icon(Icons.Rounded.Home, contentDescription = stringResource(R.string.tab_home))
+                    } else {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.auth_cd_back))
+                    }
+                }
             }
         }
         Spacer(Modifier.width(8.dp))

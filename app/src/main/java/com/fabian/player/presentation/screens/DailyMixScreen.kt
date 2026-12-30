@@ -143,8 +143,9 @@ fun DailyMixScreen(
         )
     }
 
-    if (showSongInfoSheet && selectedSongForInfo != null) {
-        val song = selectedSongForInfo!!
+    val songForInfo = selectedSongForInfo
+    if (showSongInfoSheet && songForInfo != null) {
+        val song = songForInfo
         val removeFromListTrigger = remember(dailyMixSongs) {
             {
                 playerViewModel.removeFromDailyMix(song.id)

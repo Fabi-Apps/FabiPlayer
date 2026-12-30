@@ -1,4 +1,4 @@
-﻿package com.fabian.player.presentation.components
+package com.fabian.player.presentation.components
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -161,9 +161,10 @@ private fun EditMultipleSongsContent(
         cornerRadiusBR = 10.dp, smoothnessAsPercentTR = 60
     )
 
-    if (showCoverArtCropper && pendingCoverArtUri != null) {
+    val cropSourceUri = pendingCoverArtUri
+    if (showCoverArtCropper && cropSourceUri != null) {
         CoverArtCropperDialog(
-            sourceUri = pendingCoverArtUri!!,
+            sourceUri = cropSourceUri,
             onDismiss = {
                 showCoverArtCropper = false
                 pendingCoverArtUri = null

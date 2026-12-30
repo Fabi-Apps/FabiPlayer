@@ -633,10 +633,12 @@ fun LyricsSheet(
         }
     }
 
-    if (showSaveLyricsDialog && lyrics != null && currentSong != null) {
-        val hasSynced = !lyrics?.synced.isNullOrEmpty()
-        val hasPlain = !lyrics?.plain.isNullOrEmpty()
-        
+    val saveDialogSong = currentSong
+    val saveDialogLyrics = lyrics
+    if (showSaveLyricsDialog && saveDialogLyrics != null && saveDialogSong != null) {
+        val hasSynced = !saveDialogLyrics.synced.isNullOrEmpty()
+        val hasPlain = !saveDialogLyrics.plain.isNullOrEmpty()
+
         AlertDialog(
             onDismissRequest = { showSaveLyricsDialog = false },
             title = { Text(stringResource(R.string.save_lyrics_dialog_title)) },
@@ -649,8 +651,8 @@ fun LyricsSheet(
                             onClick = {
                                 showSaveLyricsDialog = false
                                 onSaveLyricsToFile(
-                                    currentSong!!,
-                                    lyrics!!,
+                                    saveDialogSong,
+                                    saveDialogLyrics,
                                     true
                                 )
                             },
@@ -665,8 +667,8 @@ fun LyricsSheet(
                             onClick = {
                                 showSaveLyricsDialog = false
                                 onSaveLyricsToFile(
-                                    currentSong!!,
-                                    lyrics!!,
+                                    saveDialogSong,
+                                    saveDialogLyrics,
                                     false
                                 )
                             },
@@ -1347,7 +1349,7 @@ fun SyncedLyricsList(
     autoscrollAnimationSpec: AnimationSpec<Float>,
     useAnimatedLyrics: Boolean = false,
     animatedLyricsBlurEnabled: Boolean = true,
-    animatedLyricsBlurStrength: Float = 2.5f,
+    animatedLyricsBlurStrength: Float = 1.5f,
     immersiveMode: Boolean = false,
     lyricsAlignment: String = "left",
     showTranslation: Boolean = true,
@@ -1565,7 +1567,7 @@ fun LyricLineRow(
     parallaxListState: LazyListState? = null,
     useAnimatedLyrics: Boolean = false,
     animatedLyricsBlurEnabled: Boolean = true,
-    animatedLyricsBlurStrength: Float = 2.5f,
+    animatedLyricsBlurStrength: Float = 1.5f,
     immersiveMode: Boolean = false,
     lyricsAlignment: String = "left",
     showTranslation: Boolean = true,

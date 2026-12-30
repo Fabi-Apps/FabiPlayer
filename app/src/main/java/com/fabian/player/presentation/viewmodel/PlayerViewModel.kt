@@ -4904,12 +4904,12 @@ class PlayerViewModel @Inject constructor(
     private fun performLyricsSave(song: Song, lyrics: Lyrics, preferSynced: Boolean) {
         viewModelScope.launch(dispatchers.io) {
             val lrcContent = LyricsUtils.toLrcString(lyrics, preferSynced)
-            val hasSynced = !lyrics.synced.isNullOrEmpty()
-            val dbLyricsContent = if (hasSynced) {
-                val hasWords = lyrics.synced?.any {
+            val syncedLines = lyrics.synced
+            val dbLyricsContent = if (!syncedLines.isNullOrEmpty()) {
+                val hasWords = syncedLines.any {
                     !it.words.isNullOrEmpty() || !it.background?.words.isNullOrEmpty()
-                } == true
-                LyricsUtils.toEnhancedLrc(lyrics.synced!!, includeWordTimings = hasWords)
+                }
+                LyricsUtils.toEnhancedLrc(syncedLines, includeWordTimings = hasWords)
             } else {
                 lrcContent
             }

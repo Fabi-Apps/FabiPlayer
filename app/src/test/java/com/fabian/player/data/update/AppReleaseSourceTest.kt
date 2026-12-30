@@ -1,4 +1,4 @@
-﻿package com.fabian.player.data.update
+package com.fabian.player.data.update
 
 import com.google.common.truth.Truth.assertThat
 import org.json.JSONArray
@@ -73,17 +73,17 @@ class AppReleaseSourceTest {
                 "tag_name": "v0.5.0",
                 "prerelease": false,
                 "draft": false,
-                "html_url": "https://github.com/fabianfamr/FabiPlayer/releases/tag/v0.5.0",
+                "html_url": "https://github.com/Fabi-Apps/FabiPlayer/releases/tag/v0.5.0",
                 "assets": [
                   {
                     "name": "FabiPlayer-v0.5.0-debug.apk",
                     "size": 12345,
-                    "browser_download_url": "https://github.com/fabianfamr/FabiPlayer/releases/download/v0.5.0/FabiPlayer-v0.5.0-debug.apk"
+                    "browser_download_url": "https://github.com/Fabi-Apps/FabiPlayer/releases/download/v0.5.0/FabiPlayer-v0.5.0-debug.apk"
                   },
                   {
                     "name": "FabiPlayer-v0.5.0-release.apk",
                     "size": 23456,
-                    "browser_download_url": "https://github.com/fabianfamr/FabiPlayer/releases/download/v0.5.0/FabiPlayer-v0.5.0-release.apk"
+                    "browser_download_url": "https://github.com/Fabi-Apps/FabiPlayer/releases/download/v0.5.0/FabiPlayer-v0.5.0-release.apk"
                   }
                 ]
               }
@@ -137,9 +137,9 @@ class AppReleaseSourceTest {
         val name = tag.removePrefix("v")
         val assets = abis.joinToString(prefix = "[", postfix = "]") { abi ->
             """{"name":"FabiPlayer-$name-$abi.apk","size":37082259,
-               "browser_download_url":"https://github.com/fabianfamr/FabiPlayer/releases/download/$tag/FabiPlayer-$name-$abi.apk"}"""
+               "browser_download_url":"https://github.com/Fabi-Apps/FabiPlayer/releases/download/$tag/FabiPlayer-$name-$abi.apk"}"""
         }
         return """{"tag_name":"$tag","prerelease":$prerelease,"draft":$draft,
-                   "html_url":"https://github.com/fabianfamr/FabiPlayer/releases/tag/$tag","assets":$assets}"""
+                   "html_url":"https://github.com/Fabi-Apps/FabiPlayer/releases/tag/$tag","assets":$assets}"""
     }
 }
