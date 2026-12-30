@@ -189,6 +189,10 @@ Mix</string>
     <string name="about_project_title">Projeto</string>
     <string name="about_project_subtitle">Código-fonte, lançamentos e canais da comunidade.</string>
     <string name="about_link_source_title">Código-fonte</string>
+    <string name="about_upstream_title">Repositórios originais</string>
+    <string name="about_upstream_subtitle">FabiPlayer é um fork baseado no PixelPlayerOSS e no PixelPlayer.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · Mantido por lostf1sh</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Criado por Theo Vilardo</string>
     <string name="about_licenses_title">Licenças e atribuições</string>
     <string name="about_licenses_subtitle">Bibliotecas de código aberto, fontes e dados incluídos</string>
     <string name="about_licenses_sheet_subtitle">Softwares de terceiros, fontes e dados incluídos neste aplicativo.</string>
@@ -215,7 +219,7 @@ Mix</string>
     <string name="about_signal_material3">Material 3 expressivo</string>
     <string name="about_support_eyebrow">GitHub Sponsors</string>
     <string name="about_support_title">Apoie o FabiPlayer</string>
-    <string name="about_support_body">Ajude a manter a edição FOSS atualizada, revisada e testada em dispositivos Android reais.</string>
+    <string name="about_support_body">Ajude a manter o FabiPlayer atualizado, revisado e testado em dispositivos Android reais.</string>
     <string name="about_support_chip_foss">Manutenção FOSS</string>
     <string name="about_support_chip_ci">CI e lançamentos</string>
     <string name="about_support_chip_streaming">Música auto-hospedada</string>

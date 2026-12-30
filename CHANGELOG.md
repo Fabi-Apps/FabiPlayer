@@ -2,6 +2,13 @@
 
 All notable changes to FabiPlayer will be documented in this file.
 
+## [0.9.16] - 2026-12-30
+
+### Fixed & Changed
+- **Fork & original repository attribution:** Added a dedicated *Original repositories* section in *About* linking to `PixelPlayerOSS` (`github.com/PixelPlayerHQ/PixelPlayerOSS`, maintained by `lostf1sh`) and `PixelPlayer` (`github.com/PixelPlayerHQ/PixelPlayer`, created by Theo Vilardo), and updated the third-party notices to clearly identify FabiPlayer (`github.com/Fabi-Apps/FabiPlayer`) as an open-source fork.
+- **Localized About text corrections:** Replaced outdated references to "FOSS and original/non-FOSS editions" and "the FOSS edition" across all 16 app languages so all maintainer and support copy accurately describes FabiPlayer.
+- **About & Licenses layout polish:** Constrained *Licenses & attribution* cards and detail sheets to `760 dp` max width on wide/landscape screens to match *About*, allowed 2-line subtitles in *About* link cards, and guarded collapsing header height transitions when window bounds change.
+
 ## [0.9.15] - 2026-12-30
 
 ### Fixed & Changed

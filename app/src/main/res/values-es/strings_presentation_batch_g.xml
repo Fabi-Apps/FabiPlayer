@@ -647,6 +647,13 @@ La barra invertida (\) se puede usar para escapar los delimitadores de caractere
         <item>Se retiró el botón de acceso directo al menú de letras situado junto a Ajustes en la Biblioteca.</item>
     </string-array>
 
+    <!-- 0.9.16 -->
+    <string-array name="presentation_batch_g_changelog_v0916_improvements">
+        <item>Se añadió una sección de Repositorios originales en Acerca de con crédito a PixelPlayerOSS y PixelPlayer, y se actualizaron los avisos incluidos para reflejar que FabiPlayer es un fork en github.com/Fabi-Apps/FabiPlayer.</item>
+        <item>Se corrigieron las descripciones de Acerca de en los 16 idiomas para retirar referencias obsoletas a ediciones no FOSS y describir correctamente a FabiPlayer.</item>
+        <item>Se ajustó el ancho máximo en Licencias y atribución para pantallas horizontales, se permitieron subtítulos de dos líneas en Acerca de y se estabilizó la cabecera colapsable al redimensionar la ventana.</item>
+    </string-array>
+
     <!-- 0.9.15 -->
     <string-array name="presentation_batch_g_changelog_v0915_fixes">
         <item>Se actualizaron las cuadrículas de álbumes, encabezados de detalle y hojas de información y mezcla para responder en tiempo real al tamaño de ventana al rotar la pantalla o usar pantalla dividida.</item>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_contributions_format">%1$d contrib.</string>
     <string name="about_licenses_title">Licences et attributions</string>
@@ -20,14 +20,18 @@
     <string name="licenses_cd_close">Fermer</string>
     <string name="licenses_cd_copy">Copier le texte de la licence</string>
     <string name="about_link_source_title">Code source</string>
-    <string name="about_maintainer_subtitle">Maintenance des éditions FOSS et originale/non-FOSS.</string>
+    <string name="about_upstream_title">Dépôts d\'origine</string>
+    <string name="about_upstream_subtitle">FabiPlayer est un fork basé sur PixelPlayerOSS et PixelPlayer.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · Maintenu par lostf1sh</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Créé par Theo Vilardo</string>
+    <string name="about_maintainer_subtitle">Mainteneur du fork FabiPlayer.</string>
     <string name="about_maintainer_title">Mainteneurs</string>
     <string name="about_project_subtitle">Code source, versions et points d\'entrée vers la communauté.</string>
     <string name="about_project_title">Projet</string>
     <string name="about_signal_community_first">Priorité à la communauté</string>
     <string name="about_signal_material3">Material 3 expressif</string>
     <string name="about_signal_open_source">Open source</string>
-    <string name="about_support_body">Aidez-nous à maintenir, relire et tester l\'édition FOSS sur de vrais appareils Android.</string>
+    <string name="about_support_body">Aidez-nous à maintenir, relire et tester FabiPlayer sur de vrais appareils Android.</string>
     <string name="about_support_chip_ci">CI et versions</string>
     <string name="about_support_chip_foss">Maintenance FOSS</string>
     <string name="about_support_chip_streaming">Musique auto-hébergée</string>

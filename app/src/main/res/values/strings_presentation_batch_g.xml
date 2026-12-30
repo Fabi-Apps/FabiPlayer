@@ -650,6 +650,13 @@ Backslash (\) can be used to escape character delimiters.</string>
         <item>Removed the Lyrics settings shortcut button next to Settings in the Library top bar.</item>
     </string-array>
 
+    <!-- 0.9.16 -->
+    <string-array name="presentation_batch_g_changelog_v0916_improvements">
+        <item>Added an Original repositories section in About crediting PixelPlayerOSS and PixelPlayer, and updated bundled notices to clearly show FabiPlayer as a fork on github.com/Fabi-Apps/FabiPlayer.</item>
+        <item>Updated About descriptions across all 16 languages to remove outdated references to non-FOSS editions and accurately describe FabiPlayer.</item>
+        <item>Improved wide-screen alignment in Licenses &amp; attribution, enabled two-line subtitles on About links, and stabilized header collapse bounds on window resize.</item>
+    </string-array>
+
     <!-- 0.9.15 -->
     <string-array name="presentation_batch_g_changelog_v0915_fixes">
         <item>Updated album grids, detail headers, song information sheets, and mix sheets to track live window dimensions during split-screen and orientation changes.</item>

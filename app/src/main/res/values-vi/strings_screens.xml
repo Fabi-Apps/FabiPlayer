@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nav_error_genre_id_missing">Thiếu mã thể loại</string>
     <string name="easter_egg_thank_you">Cảm ơn bạn đã sử dụng FabiPlayer! ❤️</string>
@@ -176,10 +176,14 @@
     <string name="about_contributions_format">%1$d đóng góp</string>
     <string name="screen_about">Thông tin ứng dụng</string>
     <string name="about_maintainer_title">Người duy trì dự án</string>
-    <string name="about_maintainer_subtitle">Duy trì bản FOSS và bản gốc.</string>
+    <string name="about_maintainer_subtitle">Người duy trì nhánh FabiPlayer.</string>
     <string name="about_project_title">Dự án FabiPlayer</string>
     <string name="about_project_subtitle">Mã nguồn mở hoàn toàn theo giấy phép GPL.</string>
     <string name="about_link_source_title">Mã nguồn GitHub</string>
+    <string name="about_upstream_title">Kho mã nguồn gốc</string>
+    <string name="about_upstream_subtitle">FabiPlayer là một nhánh được phát triển từ PixelPlayerOSS và PixelPlayer.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · Duy trì bởi lostf1sh</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Tạo bởi Theo Vilardo</string>
     <string name="about_licenses_title">Giấy phép mã nguồn mở</string>
     <string name="about_licenses_subtitle">Các thư viện và thành phần bên thứ ba.</string>
     <string name="about_licenses_sheet_subtitle">Cảm ơn các dự án mã nguồn mở tuyệt vời.</string>
@@ -206,7 +210,7 @@
     <string name="about_signal_material3">Thiết kế Material You</string>
     <string name="about_support_eyebrow">Hỗ trợ dự án</string>
     <string name="about_support_title">Ủng hộ FabiPlayer</string>
-    <string name="about_support_body">Giúp duy trì, đánh giá và kiểm thử phiên bản FOSS trên các thiết bị Android thực tế.</string>
+    <string name="about_support_body">Giúp duy trì, đánh giá và kiểm thử FabiPlayer trên các thiết bị Android thực tế.</string>
     <string name="about_support_chip_foss">FOSS</string>
     <string name="about_support_chip_ci">Máy chủ CI/CD</string>
     <string name="about_support_chip_streaming">Truyền phát</string>

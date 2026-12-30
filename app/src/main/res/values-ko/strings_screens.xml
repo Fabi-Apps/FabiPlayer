@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_contributions_format">기여 %1$d회</string>
     <string name="about_licenses_title">라이선스 및 저작자 표시</string>
@@ -20,14 +20,18 @@
     <string name="licenses_cd_close">닫기</string>
     <string name="licenses_cd_copy">라이선스 텍스트 복사</string>
     <string name="about_link_source_title">소스 코드</string>
-    <string name="about_maintainer_subtitle">FOSS 버전과 원본/비FOSS 버전의 메인테이너입니다.</string>
+    <string name="about_upstream_title">원본 저장소</string>
+    <string name="about_upstream_subtitle">FabiPlayer는 PixelPlayerOSS 및 PixelPlayer를 기반으로 한 포크입니다.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · lostf1sh 유지보수</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Theo Vilardo 제작</string>
+    <string name="about_maintainer_subtitle">FabiPlayer 포크 유지보수자입니다.</string>
     <string name="about_maintainer_title">메인테이너</string>
     <string name="about_project_subtitle">소스 코드, 릴리스, 커뮤니티로 이어지는 링크입니다.</string>
     <string name="about_project_title">프로젝트</string>
     <string name="about_signal_community_first">커뮤니티 중심</string>
     <string name="about_signal_material3">Material 3 디자인</string>
     <string name="about_signal_open_source">오픈 소스</string>
-    <string name="about_support_body">FOSS 버전이 계속 관리되고, 검토되고, 실제 Android 기기에서 테스트될 수 있도록 도와주세요.</string>
+    <string name="about_support_body">FabiPlayer가 계속 관리되고, 검토되고, 실제 Android 기기에서 테스트될 수 있도록 도와주세요.</string>
     <string name="about_support_chip_ci">CI 및 릴리스</string>
     <string name="about_support_chip_foss">FOSS 유지 관리</string>
     <string name="about_support_chip_streaming">자체 호스팅 음악</string>

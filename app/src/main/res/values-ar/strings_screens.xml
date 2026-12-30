@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_contributions_format">%1$d مساهمة</string>
     <string name="about_licenses_title">التراخيص والإسناد</string>
@@ -20,14 +20,18 @@
     <string name="licenses_cd_close">إغلاق</string>
     <string name="licenses_cd_copy">نسخ نص الترخيص</string>
     <string name="about_link_source_title">الكود المصدري</string>
-    <string name="about_maintainer_subtitle">الشخص الذي يقف وراء FabiPlayer.</string>
+    <string name="about_upstream_title">المستودعات الأصلية</string>
+    <string name="about_upstream_subtitle">FabiPlayer هو تفرّع مبني على PixelPlayerOSS وPixelPlayer.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · بإشراف lostf1sh</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · من إنشاء Theo Vilardo</string>
+    <string name="about_maintainer_subtitle">مؤلف التفرّع والمشرف على FabiPlayer.</string>
     <string name="about_maintainer_title">المشرف الرئيسي</string>
     <string name="about_project_subtitle">الكود المصدري والإصدارات ونقاط الدخول إلى المجتمع.</string>
     <string name="about_project_title">المشروع</string>
     <string name="about_signal_community_first">المجتمع أولاً</string>
     <string name="about_signal_material3">تصميم Material 3 معبر</string>
     <string name="about_signal_open_source">مفتوح المصدر</string>
-    <string name="about_support_body">ساعد في استمرار صيانة نسخة FOSS ومراجعتها واختبارها على أجهزة أندرويد حقيقية.</string>
+    <string name="about_support_body">ساعد في استمرار صيانة FabiPlayer ومراجعته واختباره على أجهزة أندرويد حقيقية.</string>
     <string name="about_support_chip_ci">التكامل المستمر والإصدارات</string>
     <string name="about_support_chip_foss">صيانة نسخة FOSS</string>
     <string name="about_support_chip_streaming">موسيقى مستضافة ذاتياً</string>

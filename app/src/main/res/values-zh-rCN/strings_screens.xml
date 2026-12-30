@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nav_error_genre_id_missing">错误：缺少流派ID</string>
     <string name="easter_egg_thank_you">感谢使用 FabiPlayer！</string>
@@ -188,10 +188,14 @@
     <string name="about_contributions_format">%1$d 位贡献者</string>
     <string name="screen_about">关于</string>
     <string name="about_maintainer_title">维护者</string>
-    <string name="about_maintainer_subtitle">开源版本与原版维护团队。</string>
+    <string name="about_maintainer_subtitle">FabiPlayer 分支维护者。</string>
     <string name="about_project_title">项目信息</string>
     <string name="about_project_subtitle">源代码、发布版本以及社区入口。</string>
     <string name="about_link_source_title">源代码</string>
+    <string name="about_upstream_title">原始仓库</string>
+    <string name="about_upstream_subtitle">FabiPlayer 是基于 PixelPlayerOSS 和 PixelPlayer 的分支。</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · 由 lostf1sh 维护</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · 由 Theo Vilardo 创建</string>
     <string name="about_licenses_title">许可与致谢</string>
     <string name="about_licenses_subtitle">开源库、字体及内置数据</string>
     <string name="about_licenses_sheet_subtitle">本应用内置的第三方软件、字体及数据。</string>
@@ -218,7 +222,7 @@
     <string name="about_signal_material3">Material 3 设计风格</string>
     <string name="about_support_eyebrow">GitHub 赞助</string>
     <string name="about_support_title">支持 FabiPlayer</string>
-    <string name="about_support_body">帮助维护开源版本，完成真实安卓设备的审核与测试。</string>
+    <string name="about_support_body">帮助维护 FabiPlayer，完成真实安卓设备的审核与测试。</string>
     <string name="about_support_chip_foss">开源版本维护</string>
     <string name="about_support_chip_ci">持续集成与版本发布</string>
     <string name="about_support_chip_streaming">自建音乐流媒体支持</string>

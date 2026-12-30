@@ -182,7 +182,7 @@
     <string name="no_genres_available">No genres available.</string>
 
     <string name="about_app_name" translatable="false">FabiPlayer</string>
-    <string name="about_tagline">Local-first music, self-hosted streaming, and Material 3 craft in one FOSS player.</string>
+    <string name="about_tagline">Local-first music, self-hosted streaming, and Material 3 craft in an open-source fork.</string>
     <string name="about_version_format">Version v%1$s</string>
     <string name="about_contributions_format">%1$d contrib.</string>
     <string name="screen_about">About</string>
@@ -192,6 +192,12 @@
     <string name="about_project_subtitle">Source, releases, and community entry points.</string>
     <string name="about_link_source_title">Source code</string>
     <string name="about_link_source_subtitle" translatable="false">github.com/Fabi-Apps/FabiPlayer</string>
+    <string name="about_upstream_title">Original repositories</string>
+    <string name="about_upstream_subtitle">FabiPlayer is a fork based on PixelPlayerOSS and PixelPlayer.</string>
+    <string name="about_upstream_pixelplayer_oss_title" translatable="false">PixelPlayerOSS</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · Maintained by lostf1sh</string>
+    <string name="about_upstream_pixelplayer_title" translatable="false">PixelPlayer</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Created by Theo Vilardo</string>
     <string name="about_licenses_title">Licenses &amp; attribution</string>
     <string name="about_licenses_subtitle">Open-source libraries, fonts and bundled data</string>
     <string name="about_licenses_sheet_subtitle">Third-party software, fonts and data bundled with this app.</string>
@@ -216,7 +222,7 @@
     <string name="about_signal_material3">Material 3 expressive</string>
     <string name="about_support_eyebrow">GitHub Sponsors</string>
     <string name="about_support_title">Support FabiPlayer</string>
-    <string name="about_support_body">Help keep the FOSS edition maintained, reviewed, and tested for real Android devices.</string>
+    <string name="about_support_body">Help keep FabiPlayer maintained, reviewed, and tested on real Android devices.</string>
     <string name="about_support_chip_foss">FOSS maintenance</string>
     <string name="about_support_chip_ci">CI and releases</string>
     <string name="about_support_chip_streaming">Self-hosted music</string>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nav_error_genre_id_missing">Chyba: chýba identifikátor žánru</string>
     <string name="easter_egg_thank_you">Ďakujeme, že používate FabiPlayer!</string>
@@ -172,10 +172,14 @@
     <string name="about_contributions_format">Počet príspevkov: %1$d</string>
     <string name="screen_about">O aplikácii</string>
     <string name="about_maintainer_title">Správcovia</string>
-    <string name="about_maintainer_subtitle">Správcovia otvorenej aj pôvodnej verzie.</string>
+    <string name="about_maintainer_subtitle">Správca forku FabiPlayer.</string>
     <string name="about_project_title">Projekt</string>
     <string name="about_project_subtitle">Zdrojový kód, vydania a odkazy na komunitu.</string>
     <string name="about_link_source_title">Zdrojový kód</string>
+    <string name="about_upstream_title">Pôvodné repozitáre</string>
+    <string name="about_upstream_subtitle">FabiPlayer je fork založený na projektoch PixelPlayerOSS a PixelPlayer.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · Spravuje lostf1sh</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Vytvoril Theo Vilardo</string>
     <string name="about_licenses_title">Licencie a autorstvo</string>
     <string name="about_licenses_subtitle">Otvorené knižnice, písma a priložené údaje</string>
     <string name="about_licenses_sheet_subtitle">Softvér, písma a údaje od tretích strán, ktoré sú súčasťou aplikácie.</string>
@@ -201,7 +205,7 @@
     <string name="about_signal_community_first">Zamerané na komunitu</string>
     <string name="about_signal_material3">Výrazný dizajn Material 3</string>
     <string name="about_support_title">Podporte FabiPlayer</string>
-    <string name="about_support_body">Pomôžte nám udržiavať, kontrolovať a testovať otvorenú verziu na skutočných zariadeniach s Androidom.</string>
+    <string name="about_support_body">Pomôžte nám udržiavať, kontrolovať a testovať FabiPlayer na skutočných zariadeniach s Androidom.</string>
     <string name="about_support_chip_foss">Údržba otvorenej verzie</string>
     <string name="about_support_chip_ci">Automatické kontroly a vydania</string>
     <string name="about_support_chip_streaming">Hudba z vlastného servera</string>

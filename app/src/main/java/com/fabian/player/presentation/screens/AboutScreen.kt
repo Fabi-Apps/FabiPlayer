@@ -59,6 +59,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -142,6 +143,8 @@ private val AboutMaintainers = listOf(
 
 private const val SourceRepoUrl = "https://github.com/Fabi-Apps/FabiPlayer"
 private const val SponsorUrl = "https://github.com/Fabi-Apps/FabiPlayer"
+private const val UpstreamPixelPlayerOssUrl = "https://github.com/PixelPlayerHQ/PixelPlayerOSS"
+private const val UpstreamPixelPlayerUrl = "https://github.com/PixelPlayerHQ/PixelPlayer"
 
 private data class ProjectLink(
     val id: String,
@@ -184,6 +187,23 @@ fun AboutScreen(
         ),
     )
 
+    val upstreamLinks = listOf(
+        ProjectLink(
+            id = "pixelplayer_oss",
+            title = stringResource(R.string.about_upstream_pixelplayer_oss_title),
+            subtitle = stringResource(R.string.about_upstream_pixelplayer_oss_subtitle),
+            icon = painterResource(R.drawable.github),
+            onClick = { openUrl(context, UpstreamPixelPlayerOssUrl) },
+        ),
+        ProjectLink(
+            id = "pixelplayer",
+            title = stringResource(R.string.about_upstream_pixelplayer_title),
+            subtitle = stringResource(R.string.about_upstream_pixelplayer_subtitle),
+            icon = painterResource(R.drawable.github),
+            onClick = { openUrl(context, UpstreamPixelPlayerUrl) },
+        ),
+    )
+
     val transitionState = remember { MutableTransitionState(false) }
     LaunchedEffect(Unit) {
         transitionState.targetState = true
@@ -214,11 +234,19 @@ fun AboutScreen(
     val maxTopBarHeightPx = with(density) { maxTopBarHeight.toPx() }
 
     val topBarHeight = remember { Animatable(maxTopBarHeightPx) }
-    var collapseFraction by remember { mutableStateOf(0f) }
 
-    LaunchedEffect(topBarHeight.value, minTopBarHeightPx, maxTopBarHeightPx) {
-        val range = (maxTopBarHeightPx - minTopBarHeightPx).coerceAtLeast(1f)
-        collapseFraction = 1f - ((topBarHeight.value - minTopBarHeightPx) / range).coerceIn(0f, 1f)
+    LaunchedEffect(minTopBarHeightPx, maxTopBarHeightPx) {
+        val clamped = topBarHeight.value.coerceIn(minTopBarHeightPx, maxTopBarHeightPx)
+        if (clamped != topBarHeight.value) {
+            topBarHeight.snapTo(clamped)
+        }
+    }
+
+    val collapseFraction by remember(minTopBarHeightPx, maxTopBarHeightPx) {
+        derivedStateOf {
+            val range = (maxTopBarHeightPx - minTopBarHeightPx).coerceAtLeast(1f)
+            1f - ((topBarHeight.value - minTopBarHeightPx) / range).coerceIn(0f, 1f)
+        }
     }
 
     val nestedScrollConnection = remember(minTopBarHeightPx, maxTopBarHeightPx) {
@@ -329,6 +357,32 @@ fun AboutScreen(
                 AboutLinkCard(
                     link = link,
                     shape = expressiveListShape(index = index, count = projectLinks.size),
+                    modifier = Modifier
+                        .widthIn(max = 760.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .padding(top = if (index == 0) 0.dp else 3.dp),
+                    onClick = link.onClick,
+                )
+            }
+
+            item(key = "upstream_title") {
+                AboutSectionHeader(
+                    title = stringResource(R.string.about_upstream_title),
+                    subtitle = stringResource(R.string.about_upstream_subtitle),
+                    modifier = Modifier
+                        .widthIn(max = 760.dp)
+                        .padding(top = 24.dp),
+                )
+            }
+
+            itemsIndexed(
+                items = upstreamLinks,
+                key = { _, link -> "upstream_${link.id}" },
+            ) { index, link ->
+                AboutLinkCard(
+                    link = link,
+                    shape = expressiveListShape(index = index, count = upstreamLinks.size),
                     modifier = Modifier
                         .widthIn(max = 760.dp)
                         .fillMaxWidth()
@@ -708,7 +762,7 @@ private fun AboutLinkCard(
                     text = link.subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 2.dp),
                 )

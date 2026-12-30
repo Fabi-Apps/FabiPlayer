@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_contributions_format">%1$d bidrag.</string>
     <string name="about_licenses_title">Lisenser og kreditering</string>
@@ -20,14 +20,18 @@
     <string name="licenses_cd_close">Lukk</string>
     <string name="licenses_cd_copy">Kopier lisenstekst</string>
     <string name="about_link_source_title">Kildekode</string>
-    <string name="about_maintainer_subtitle">Vedlikehold av FOSS-utgaven og den opprinnelige, ikke-FOSS-utgaven.</string>
+    <string name="about_upstream_title">Opprinnelige repositorier</string>
+    <string name="about_upstream_subtitle">FabiPlayer er en fork basert på PixelPlayerOSS og PixelPlayer.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · Vedlikeholdt av lostf1sh</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Laget av Theo Vilardo</string>
+    <string name="about_maintainer_subtitle">Vedlikeholder av forken FabiPlayer.</string>
     <string name="about_maintainer_title">Vedlikeholdere</string>
     <string name="about_project_subtitle">Kildekode, utgivelser og veier inn i fellesskapet.</string>
     <string name="about_project_title">Prosjekt</string>
     <string name="about_signal_community_first">Samfunnet først</string>
     <string name="about_signal_material3">Material 3 ekspressiv</string>
     <string name="about_signal_open_source">Åpen kildekode</string>
-    <string name="about_support_body">Bidra til at FOSS-utgaven blir vedlikeholdt, gjennomgått og testet på ekte Android-enheter.</string>
+    <string name="about_support_body">Bidra til at FabiPlayer blir vedlikeholdt, gjennomgått og testet på ekte Android-enheter.</string>
     <string name="about_support_chip_ci">CI og utgivelser</string>
     <string name="about_support_chip_foss">FOSS-vedlikehold</string>
     <string name="about_support_chip_streaming">Selvhostet musikk</string>

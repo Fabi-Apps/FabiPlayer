@@ -1,4 +1,4 @@
-﻿@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.fabian.player.presentation.screens
 
@@ -229,9 +229,8 @@ fun LicensesScreen(
     }
     val collapseFraction by remember(minTopBarHeightPx, maxTopBarHeightPx) {
         derivedStateOf {
-            1f - (
-                (topBarHeight.value - minTopBarHeightPx) / (maxTopBarHeightPx - minTopBarHeightPx)
-                ).coerceIn(0f, 1f)
+            val range = (maxTopBarHeightPx - minTopBarHeightPx).coerceAtLeast(1f)
+            1f - ((topBarHeight.value - minTopBarHeightPx) / range).coerceIn(0f, 1f)
         }
     }
 
@@ -316,6 +315,7 @@ fun LicensesScreen(
                 item(key = "licenses_hero") {
                     Surface(
                         modifier = Modifier
+                            .widthIn(max = 760.dp)
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp),
                         shape = AbsoluteSmoothCornerShape(24.dp, 60),
@@ -360,6 +360,7 @@ fun LicensesScreen(
                 item(key = "category_chips") {
                     LazyRow(
                         modifier = Modifier
+                            .widthIn(max = 760.dp)
                             .fillMaxWidth()
                             .padding(top = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -427,6 +428,7 @@ fun LicensesScreen(
                                 unfocusedBorderColor = Color.Transparent,
                             ),
                             modifier = Modifier
+                                .widthIn(max = 760.dp)
                                 .fillMaxWidth()
                                 .padding(horizontal = 16.dp)
                                 .padding(top = 12.dp, bottom = 4.dp),
@@ -444,6 +446,7 @@ fun LicensesScreen(
                             color = MaterialTheme.colorScheme.surfaceContainerLow,
                             tonalElevation = 1.dp,
                             modifier = Modifier
+                                .widthIn(max = 760.dp)
                                 .fillMaxWidth()
                                 .padding(horizontal = 16.dp)
                                 .padding(top = 8.dp),
@@ -464,6 +467,7 @@ fun LicensesScreen(
                     item(key = "empty_state") {
                         Box(
                             modifier = Modifier
+                                .widthIn(max = 760.dp)
                                 .fillMaxWidth()
                                 .padding(vertical = 40.dp, horizontal = 24.dp),
                             contentAlignment = Alignment.Center,
@@ -483,6 +487,7 @@ fun LicensesScreen(
                         LicenseCardRow(
                             item = item,
                             modifier = Modifier
+                                .widthIn(max = 760.dp)
                                 .fillMaxWidth()
                                 .padding(horizontal = 16.dp)
                                 .padding(top = if (index == 0) 10.dp else 4.dp),
@@ -725,12 +730,15 @@ private fun LicenseDetailDialog(
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = 20.dp, vertical = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Surface(
                         shape = AbsoluteSmoothCornerShape(16.dp, 60),
                         color = MaterialTheme.colorScheme.surfaceContainer,
                         tonalElevation = 1.dp,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .widthIn(max = 760.dp)
+                            .fillMaxWidth(),
                     ) {
                         Text(
                             text = noticeText,

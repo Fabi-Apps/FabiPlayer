@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_contributions_format">%1$d kontrib.</string>
     <string name="about_licenses_title">Lisensi &amp; atribusi</string>
@@ -20,14 +20,18 @@
     <string name="licenses_cd_close">Tutup</string>
     <string name="licenses_cd_copy">Salin teks lisensi</string>
     <string name="about_link_source_title">Kode sumber</string>
-    <string name="about_maintainer_subtitle">Pemeliharaan edisi FOSS dan edisi asli/non-FOSS.</string>
+    <string name="about_upstream_title">Repositori asli</string>
+    <string name="about_upstream_subtitle">FabiPlayer adalah fork yang berbasis pada PixelPlayerOSS dan PixelPlayer.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · Dikelola oleh lostf1sh</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Dibuat oleh Theo Vilardo</string>
+    <string name="about_maintainer_subtitle">Pengelola fork FabiPlayer.</string>
     <string name="about_maintainer_title">Pemelihara</string>
     <string name="about_project_subtitle">Kode sumber, rilis, dan pintu masuk komunitas.</string>
     <string name="about_project_title">Proyek</string>
     <string name="about_signal_community_first">Community-first</string>
     <string name="about_signal_material3">Material 3 expressive</string>
     <string name="about_signal_open_source">Open source</string>
-    <string name="about_support_body">Bantu agar edisi FOSS tetap dipelihara, ditinjau, dan diuji di perangkat Android sungguhan.</string>
+    <string name="about_support_body">Bantu agar FabiPlayer tetap dipelihara, ditinjau, dan diuji di perangkat Android sungguhan.</string>
     <string name="about_support_chip_ci">CI dan rilis</string>
     <string name="about_support_chip_foss">Pemeliharaan FOSS</string>
     <string name="about_support_chip_streaming">Musik mandiri</string>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_contributions_format">%1$d Beiträge</string>
     <string name="about_licenses_title">Lizenzen &amp; Namensnennung</string>
@@ -20,14 +20,18 @@
     <string name="licenses_cd_close">Schließen</string>
     <string name="licenses_cd_copy">Lizenztext kopieren</string>
     <string name="about_link_source_title">Quellcode</string>
-    <string name="about_maintainer_subtitle">Betreuung der FOSS- und der ursprünglichen/nicht-FOSS-Version.</string>
+    <string name="about_upstream_title">Ursprüngliche Repositories</string>
+    <string name="about_upstream_subtitle">FabiPlayer ist ein Fork auf Basis von PixelPlayerOSS und PixelPlayer.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · Betreut von lostf1sh</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Erstellt von Theo Vilardo</string>
+    <string name="about_maintainer_subtitle">Betreuer des FabiPlayer-Forks.</string>
     <string name="about_maintainer_title">Maintainer</string>
     <string name="about_project_subtitle">Quellcode, Releases und Einstiegspunkte für die Community.</string>
     <string name="about_project_title">Projekt</string>
     <string name="about_signal_community_first">Community first</string>
     <string name="about_signal_material3">Material 3 Expressiv</string>
     <string name="about_signal_open_source">Open Source</string>
-    <string name="about_support_body">Hilf mit, die FOSS-Version gepflegt, geprüft und auf echten Android-Geräten getestet zu halten.</string>
+    <string name="about_support_body">Hilf mit, FabiPlayer gepflegt, geprüft und auf echten Android-Geräten getestet zu halten.</string>
     <string name="about_support_chip_ci">CI und Releases</string>
     <string name="about_support_chip_foss">FOSS-Pflege</string>
     <string name="about_support_chip_streaming">Selbst gehostete Musik</string>

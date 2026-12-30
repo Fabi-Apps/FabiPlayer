@@ -1,17 +1,18 @@
 # Third-Party Notices
 
-PixelPlayerOSS is licensed under the GNU General Public License v3.0 (GPL-3.0) and includes third-party open-source components.
+FabiPlayer is a fork of PixelPlayerOSS (based on PixelPlayer), licensed under the GNU General Public License v3.0 (GPL-3.0), and includes third-party open-source components.
 
 Portions of this software were originally contributed to the public PixelPlayer repository under the MIT License. Those contributions remain licensed under the MIT License, and their notice is preserved as required.
 
 The full text of every license listed here is bundled in `licenses/texts/`.
 
-## PixelPlayer contributors
+## PixelPlayer & upstream projects contributors
 
-| Component | Copyright | License |
+| Component | Copyright & Repository | License |
 | --- | --- | --- |
-| PixelPlayer Contributors | Theo Vilardo & open-source contributors | MIT License |
-| PixelPlayerOSS | Theo Vilardo · maintained by lostf1sh | GPL-3.0 |
+| PixelPlayer Contributors | Theo Vilardo & open-source contributors · `https://github.com/PixelPlayerHQ/PixelPlayer` | MIT License |
+| PixelPlayerOSS | Theo Vilardo · maintained by lostf1sh · `https://github.com/PixelPlayerHQ/PixelPlayerOSS` | GPL-3.0 |
+| FabiPlayer | @fabianfamr (fork of PixelPlayerOSS & PixelPlayer) · `https://github.com/Fabi-Apps/FabiPlayer` | GPL-3.0 |
 
 ## Libraries
 

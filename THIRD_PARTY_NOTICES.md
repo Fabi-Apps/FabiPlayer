@@ -28,7 +28,7 @@ Both files are read only on the device by the offline Smart Mix engine. The app 
 | `io.github.kyant0:taglib:1.0.6` | `libtaglib.so` | `https://github.com/Kyant0/taglib` | Maven POM declares Apache-2.0 |
 | `androidx.graphics:graphics-shapes:1.1.0` | `libandroidx.graphics.path.so` | `https://android.googlesource.com/platform/frameworks/support` | Google Maven POM declares Apache-2.0 |
 
-The Jellyfin FFmpeg decoder bundled in the APK is GPL-3.0, consistent with the PixelPlayerOSS source license (GPL-3.0).
+The Jellyfin FFmpeg decoder bundled in the APK is GPL-3.0, consistent with the FabiPlayer and upstream PixelPlayerOSS source license (GPL-3.0).
 
 ## JitPack Artifacts
 

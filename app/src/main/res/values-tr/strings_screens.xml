@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_contributions_format">%1$d katkı</string>
     <string name="about_licenses_title">Lisanslar ve atıflar</string>
@@ -22,14 +22,18 @@
     <string name="licenses_cd_close">Kapat</string>
     <string name="licenses_cd_copy">Lisans metnini kopyala</string>
     <string name="about_link_source_title">Kaynak kodu</string>
-    <string name="about_maintainer_subtitle">FOSS ve orijinal/FOSS olmayan sürümlerin bakımı.</string>
+    <string name="about_upstream_title">Orijinal depolar</string>
+    <string name="about_upstream_subtitle">FabiPlayer, PixelPlayerOSS ve PixelPlayer tabanlı bir çataldır.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · Bakımcısı: lostf1sh</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Oluşturan: Theo Vilardo</string>
+    <string name="about_maintainer_subtitle">FabiPlayer çatalı geliştiricisi.</string>
     <string name="about_maintainer_title">Bakımcılar</string>
     <string name="about_project_subtitle">Kaynak kodu, sürümler ve topluluk bağlantıları.</string>
     <string name="about_project_title">Proje</string>
     <string name="about_signal_community_first">Önce topluluk</string>
     <string name="about_signal_material3">Etkileyici Material 3</string>
     <string name="about_signal_open_source">Açık kaynak</string>
-    <string name="about_support_body">FOSS sürümünün bakımının yapılmasına, gözden geçirilmesine ve gerçek Android cihazlarda test edilmesine destek olun.</string>
+    <string name="about_support_body">FabiPlayer\'ın bakımının yapılmasına, gözden geçirilmesine ve gerçek Android cihazlarda test edilmesine destek olun.</string>
     <string name="about_support_chip_ci">CI ve sürümler</string>
     <string name="about_support_chip_foss">FOSS bakımı</string>
     <string name="about_support_chip_streaming">Kendi barındırdığınız müzik</string>

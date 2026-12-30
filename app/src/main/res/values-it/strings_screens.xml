@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_contributions_format">%1$d contrib.</string>
     <string name="about_licenses_title">Licenze e attribuzioni</string>
@@ -20,14 +20,18 @@
     <string name="licenses_cd_close">Chiudi</string>
     <string name="licenses_cd_copy">Copia testo della licenza</string>
     <string name="about_link_source_title">Codice sorgente</string>
-    <string name="about_maintainer_subtitle">Manutenzione della versione FOSS e di quella originale/non FOSS.</string>
+    <string name="about_upstream_title">Repository originali</string>
+    <string name="about_upstream_subtitle">FabiPlayer è un fork basato su PixelPlayerOSS e PixelPlayer.</string>
+    <string name="about_upstream_pixelplayer_oss_subtitle">github.com/PixelPlayerHQ/PixelPlayerOSS · Mantenuto da lostf1sh</string>
+    <string name="about_upstream_pixelplayer_subtitle">github.com/PixelPlayerHQ/PixelPlayer · Creato da Theo Vilardo</string>
+    <string name="about_maintainer_subtitle">Manutentore del fork FabiPlayer.</string>
     <string name="about_maintainer_title">Manutentori</string>
     <string name="about_project_subtitle">Codice sorgente, release e punti di accesso alla community.</string>
     <string name="about_project_title">Progetto</string>
     <string name="about_signal_community_first">Community-first</string>
     <string name="about_signal_material3">Material 3 expressive</string>
     <string name="about_signal_open_source">Open source</string>
-    <string name="about_support_body">Aiutaci a mantenere, revisionare e testare l\'edizione FOSS su dispositivi Android reali.</string>
+    <string name="about_support_body">Aiutaci a mantenere, revisionare e testare FabiPlayer su dispositivi Android reali.</string>
     <string name="about_support_chip_ci">CI e release</string>
     <string name="about_support_chip_foss">Manutenzione FOSS</string>
     <string name="about_support_chip_streaming">Musica self-hosted</string>

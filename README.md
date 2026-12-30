@@ -13,7 +13,7 @@
 
 ## What It Is
 
-FabiPlayer is an Android music player focused on local playback, self-hosted music libraries, expressive Material 3 UI, and user-controlled online lookups.
+FabiPlayer is an open-source fork of [PixelPlayerOSS](https://github.com/PixelPlayerHQ/PixelPlayerOSS) and [PixelPlayer](https://github.com/PixelPlayerHQ/PixelPlayer), focused on local playback, self-hosted music libraries, expressive Material 3 UI, and user-controlled online lookups.
 
 The app works offline by default. Optional online services are disabled until you enable them in setup or settings.
 
